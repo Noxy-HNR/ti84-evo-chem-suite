@@ -9,9 +9,10 @@ it. Pick one and ASTART opens that program straight at that item; when
 you exit the program (`0`), you are back in ASTART. Option `7` searches
 by keyword (`redox`, `dilution`, `Hess`...).
 
-The same map is printable: [`CHEATSHEET.html`](CHEATSHEET.html). It is
-generated from ASTART's menus, so the two always agree
-(`python tools/make_sheet.py ASTART.py tools/sheet_template.html CHEATSHEET.html`).
+A printable 5 × 3 in index card, [`CHEATSHEET.html`](CHEATSHEET.html),
+lists each program with the questions it answers plus the typing rules.
+Open it in a browser and print at 100% (not "fit to page") on a 3 × 5
+card, or print on letter paper and cut it out.
 
 ## What goes on the calculator
 
@@ -82,7 +83,7 @@ calculator's program list, out of the way. There are twelve: `ZZCHEM`
 | `HEAT` | ZZFORM, ZZUI, ZZHEAT |
 
 Simplest option: send every `.py` file in the top folder (29 files).
-The `tests/`, `tools/` and `extras/` folders stay on the computer.
+The `tests/` and `extras/` folders stay on the computer.
 
 ### Typing on the calculator
 
