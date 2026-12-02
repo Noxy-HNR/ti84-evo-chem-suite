@@ -1,11 +1,11 @@
 """RYDBERG.py -- hydrogen transitions worked out step by step.
 
-Standalone program. Needs CHEMCORE.py on the calculator as well.
+Standalone program. Needs ZZCHEM.py on the calculator as well.
 
     1/L = Rb (1/nf^2 - 1/ni^2)      Rb = 1.097e-2 nm^-1
     E   = hc / L
 
-Three modes, matching CHEMCORE:
+Three modes, matching ZZCHEM:
     1  ni and nf are known      -> wavelength and energy
     2  wavelength or energy and one level known -> the other level
     3  energy in kJ/mol         -> J per photon, then wavelength
@@ -22,7 +22,7 @@ the graphics screen up for the whole program.
 import ti_draw as d
 import ti_system as tis
 
-from CHEMCORE import *
+from ZZCHEM import *
 
 LEFT = 24
 UP = 25

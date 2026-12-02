@@ -1,4 +1,4 @@
-"""CHEMCORE.py -- shared chemistry logic for the CHEM 1450 suite.
+"""ZZCHEM.py -- shared chemistry logic for the CHEM 1450 suite.
 
 Pure Python. Nothing here imports ti_draw or ti_system, so every
 function can be exercised with plain desktop CPython long before it
@@ -10,7 +10,7 @@ to the calculator alongside them.
 
 On TI hardware a cross-program import is written
 
-    from CHEMCORE import *
+    from ZZCHEM import *
 
 and importing a program RUNS it, so this module deliberately defines
 names and nothing else -- no top-level statements with side effects.
@@ -496,9 +496,9 @@ def box_row_text(boxes):
 # every wavelength in this module is in nanometres.
 
 RB = 1.097e-2          # nm^-1
-PLANCK = 6.626e-34     # J s
-LIGHT = 2.998e8        # m/s
-AVOGADRO = 6.022e23    # 1/mol
+PLANCK = 6.62607e-34   # J s     (course constants sheet)
+LIGHT = 299792458.0    # m/s     (exact)
+AVOGADRO = 6.02214e23  # 1/mol
 HC_NM = PLANCK * LIGHT * 1e9   # J nm, so that E = HC_NM / lambda(nm)
 
 
@@ -650,7 +650,7 @@ def from_molar_energy(kj_per_mol):
         sci(kj_per_mol) + " kJ/mol x 1000",
         "   = " + sci(j_per_mol) + " J/mol",
         "E = (J/mol) / Na",
-        "E = " + sci(j_per_mol) + " / 6.022e23",
+        "E = " + sci(j_per_mol) + " / " + sci(AVOGADRO),
         "E = " + sci(e) + " J/photon",
         "L = hc / E",
         "L = 1.986e-25 / " + sci(e),

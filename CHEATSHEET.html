@@ -1,0 +1,65 @@
+<title>Chem Calculator Card</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@600&display=swap">
+<style>
+/* layout: one 5in x 3in index card, shown enlarged on screen and printed at true size */
+:root{
+  --bg:#e9eeec; --fg:#18242a; --muted:#56666c;
+  --card:#ffffff; --card-ink:#111b20; --rule:#c9d3d0; --key:#18242a; --key-ink:#ffffff; --accent:#0f705e;
+  --sans:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121a1d;--fg:#dfe8e6;--muted:#97a7ab;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a1d;--fg:#dfe8e6;--muted:#97a7ab;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans)}
+.wrap{padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;justify-items:center;gap:12px}
+.note{margin:0;color:var(--muted);font-size:13px;max-width:60ch;text-align:center}
+.scroll{max-width:100%;overflow-x:auto}
+/* the card is always paper-white: it is meant to be printed */
+.card{width:5in;height:3in;box-sizing:border-box;padding:.1in .13in;background:var(--card);color:var(--card-ink);
+  border:1px solid var(--rule);border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.12);
+  display:flex;flex-direction:column;gap:3px;font-size:7.2pt;line-height:1.15;zoom:1.5}
+@media (max-width:820px){.card{zoom:1}}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--card-ink);padding-bottom:2px}
+.top b{font-size:9.5pt;letter-spacing:.02em}
+.top span{font-size:7.3pt}
+.top .k{margin:0 1px}
+table{border-collapse:collapse;width:100%;font-size:inherit;line-height:inherit;color:inherit}
+td{padding:.8pt 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;border-bottom:.5pt solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{width:.6in;max-width:none}
+.k{display:inline-block;line-height:1.25;vertical-align:baseline;font-family:var(--mono);font-size:6.4pt;background:var(--key);color:var(--key-ink);border-radius:2px;padding:0 3px;letter-spacing:.02em}
+.foot{margin-top:auto;border-top:.5pt solid var(--rule);padding-top:2px;color:#3d4b50;font-size:6.6pt}
+.foot b{color:var(--accent)}
+@page{size:5in 3in;margin:0}
+@media print{
+  body{background:#fff}
+  .wrap{padding:0;display:block}
+  .note{display:none}
+  .card{zoom:1;border:0;border-radius:0;box-shadow:none;margin:0}
+  .k{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div class="wrap">
+  <p class="note">Print at 100% (not "fit to page") on a 5 &times; 3 in card, or cut it out of letter paper.</p>
+  <div class="scroll">
+  <div class="card">
+    <div class="top"><b>CHEM 1450 &middot; TI-84</b><span>Run <span class="k">ASTART</span>: topic &rarr; question #, or 7 = search</span></div>
+    <table>
+      <tr><td><span class="k">MEASURE</span></td><td>sig figs &middot; sci notation &middot; units (g/cm&sup3;) &middot; dosage &middot; isotope mass</td></tr>
+      <tr><td><span class="k">MOLAR</span></td><td>molar mass &middot; % comp &middot; g&harr;mol &middot; valence e&minus; &middot; ox # &middot; naming</td></tr>
+      <tr><td><span class="k">STOICH</span></td><td>balance &middot; limiting/% yield &middot; molarity &middot; dilution &middot; density &middot; A&rarr;B</td></tr>
+      <tr><td><span class="k">EMPIRIC</span></td><td>empirical &middot; combustion analysis &middot; molecular formula</td></tr>
+      <tr><td><span class="k">RXN</span></td><td>products &middot; net ionic &middot; ppt/solubility &middot; acids &middot; redox &middot; rxn type</td></tr>
+      <tr><td><span class="k">QNUM</span></td><td>quantum #s &middot; configs &middot; p n e&minus; &middot; EN/size/IE trends &middot; &lambda; &nu; E</td></tr>
+      <tr><td><span class="k">SHAPE</span></td><td>Lewis &middot; formal charge &middot; resonance &middot; VSEPR &middot; hybrid &middot; polar</td></tr>
+      <tr><td><span class="k">SIGMAPI</span></td><td>&sigma;/&pi; count &middot; carbon hybridization</td></tr>
+      <tr><td><span class="k">BONDS</span></td><td>&Delta;H from bond energies &middot; Born&ndash;Haber &middot; bond length</td></tr>
+      <tr><td><span class="k">GAS</span></td><td>PV=nRT &middot; gas M, density &middot; combined &middot; speeds, v<sub>rms</sub> &middot; Graham</td></tr>
+      <tr><td><span class="k">GASMIX</span></td><td>gas over water &middot; mole fraction &middot; partial pressure</td></tr>
+      <tr><td><span class="k">HEAT</span></td><td>q=mc&Delta;T &middot; metal into water &middot; coffee cup &middot; phase change</td></tr>
+      <tr><td><span class="k">THERMO</span></td><td>&Delta;H &Delta;S &Delta;G table &middot; formation &middot; Hess &middot; q from &Delta;H+g</td></tr>
+    </table>
+    <div class="foot"><b>x</b> unknown &middot; <b>q</b> back &middot; <b>0</b> exit &middot; <b>Fe^3+</b> &middot; <b>-&gt;</b> &middot; <b>250. mL</b>, <b>25 C</b> &middot; <b>50.</b> = 2 sig figs</div>
+  </div>
+  </div>
+</div>

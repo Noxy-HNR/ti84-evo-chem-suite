@@ -1,6 +1,6 @@
 """ORBITAL.py -- animated Hund's-rule orbital filling for the TI-84 Evo.
 
-Standalone program. Needs CHEMCORE.py on the calculator as well.
+Standalone program. Needs ZZCHEM.py on the calculator as well.
 
 Enter a subshell such as 2p4 and watch the electrons drop in one at a
 time: every orbital takes a single spin-up electron before any orbital
@@ -15,7 +15,7 @@ arrow keys without leaving the graphics screen.
 import ti_draw as d
 import ti_system as tis
 
-from CHEMCORE import *
+from ZZCHEM import *
 
 LEFT = 24
 UP = 25

@@ -1,28 +1,154 @@
 # CHEM 1450 suite — TI-84 Evo
 
-Six separate graphical programs plus one shared logic module, for the
-TI-84 Evo Python App.
+## Start here: `ASTART`
 
-| File | What it is |
+On the calculator, run **`ASTART`** (it sorts to the top of the file
+list). Pick a topic; the bigger topics then ask for a group (Reactions:
+Equations + products, Acids + redox, Moles + yield, Solutions). Then pick
+the kind of question in plain words, such as "Reactant in solution".
+ASTART opens the right program already on that step, and after that one
+problem you land back on the same list. Every list fits one screen
+(7 choices at most). Option `7` searches by a word (`redox`,
+`dilution`, `Hess`...), listing tools with that word in their name first.
+
+A printable 5 × 3 in index card, [`CHEATSHEET.html`](CHEATSHEET.html),
+lists each program with the questions it answers plus the typing rules.
+Open it in a browser and print at 100% (not "fit to page") on a 3 × 5
+card, or print on letter paper and cut it out.
+
+## What goes on the calculator
+
+Send every `.py` file in the top folder: **29 files**. 17 are programs
+(ASTART, 13 exam tools, and the graphical `PTABLE`, `RYDBERG` and
+`LEWIS`); the 12 named `ZZ...` are support modules that sort to the
+bottom of the list and are never run directly.
+
+`extras/` holds files that stay off the calculator during exams:
+`SHELLCHK` (send once to probe the device, then delete), `DIAG` (a
+drawing probe), and `ORBITAL`, `HYBRID` and `VSEPR`, whose content is
+now covered by QNUM (orbital box diagrams) and SHAPE (VSEPR and
+hybridization). They still work if you want them.
+
+| Graphical program | What it is |
 |---|---|
-| `CHEMCORE.py` | Shared logic. No `ti_draw` / `ti_system`. Runs on desktop Python. |
 | `PTABLE.py` | Graphical periodic table, cursor navigation, element detail. |
-| `ORBITAL.py` | Animated Hund's-rule orbital filling. |
 | `RYDBERG.py` | Rydberg / photon-energy solver, worked out step by step. |
-| `HYBRID.py` | Steric-number to hybridization and electron-geometry chart. |
-| `VSEPR.py` | Interactive chart of electron regions, lone pairs, molecular shape, and hybridization. |
 | `LEWIS.py` | Formula-driven Lewis structure builder with worksheet steps and resonance forms. |
 
-Each graphical program is standalone with its own screen loop. There is
-no launcher. Transfer all seven files; PTABLE, ORBITAL, RYDBERG and LEWIS
-use `from CHEMCORE import *`, while HYBRID and VSEPR are self-contained.
+These use `from ZZCHEM import *` and run their own screen loop.
 
-## Transferring
+## Exam tools (shell programs)
 
-Connect the Evo over USB-C, open TI Connect Evo, and send all seven
-`.py` files. Then open the Python App and run `PTABLE`, `ORBITAL`,
-`RYDBERG`, `HYBRID`, `VSEPR` or `LEWIS`. PTABLE, ORBITAL, RYDBERG and
-LEWIS load `CHEMCORE` automatically.
+Thirteen programs for the calculation-heavy exam questions. Unlike the
+graphical tools above, these run in the Python **shell**: they use only
+`print()` and `input()` and never touch `ti_draw`. You type a formula or
+number, press ENTER, and the worked steps scroll by (they pause every 9
+lines; press ENTER to continue). Every menu has `0 Exit`, and typing `q`
+at any prompt goes back to the menu.
+
+| Program | What it answers |
+|---|---|
+| `MOLAR` | Molar mass (handles `Fe2(CO3)3`, `(CH3)3COH`, hydrates), % composition, g ↔ mol, total valence e⁻, oxidation states, ionic formula from two ions or from two elements (Mg + N → Mg₃N₂), naming ionic and binary covalent compounds (N₂O₄ → dinitrogen tetroxide, and back), ionic vs molecular |
+| `STOICH` | Balance an equation, check whether a given equation is balanced (atoms **and** charge), limiting reagent, theoretical and % yield, gas volume of a product, molarity solved for M, mass or volume, ion concentrations, dilution, density, unit/prefix conversion, and "known amount of A → moles, grams, solution volume or gas volume of B" |
+| `GAS` | PV = nRT for any variable (mmHg, kPa, mL and °C converted), molar mass and density of a gas, combined gas law, Maxwell–Boltzmann speeds and the speed where f(v) is a given fraction of the peak, Graham's law, v_rms ↔ T or M with average kinetic energy |
+| `EMPIRIC` | Empirical formula from grams or %, combustion analysis (O by difference), molecular formula from molar mass |
+| `BONDS` | ΔH from bond energies (asks for each bond value, so you can type the ones from your sheet), heat for a given mass, Born–Haber cycle solved for any one unknown, bond length/strength ranking |
+| `SIGMAPI` | σ and π counts plus each atom's hybridization from a condensed structure (`HC#CCH2CH2C#CH`), or σ/π from formula + ring count (ibuprofen) |
+| `RXN` | Predict products (precipitation, gas-forming, neutralization, single replacement), molecular / total ionic / net ionic equations, precipitates when solutions are mixed, combustion products, solubility rules with the dissolution equation (Fe₂(SO₄)₃(s) → 2Fe³⁺(aq) + 3SO₄²⁻(aq)), activity series, mono/di/triprotic and strong/weak, which element is oxidized/reduced plus the oxidizing and reducing agents (equations or half-reactions), reaction type (precipitation, acid-base, combustion, gas evolution, redox, synthesis, decomposition) |
+| `QNUM` | Check (n, l, mₗ, mₛ), list every set for a subshell, count electrons for given quantum numbers, configuration → element, atom/ion/isotope facts (protons, electrons, neutrons from `37Cl` or `Cl-37`, valence e⁻, shells, orbital box diagram, unpaired e⁻), ordering by electronegativity, atomic size or ionization energy, bond polarity, photon λ ↔ ν ↔ E with spectrum region |
+| `SHAPE` | Lewis summary with formal charges, every alternative structure, VSEPR shape, electron geometry, hybridization and polarity. Handles odd-electron species (NO, NO₂) and expanded octets |
+| `THERMO` | ΔH°, ΔS° and ΔG° of reaction from the course table of ΔH°f, ΔG°f and S° (365 entries), spontaneity, crossover temperature, ΔG at another T, K, heat for a given mass, standard formation reactions (elements as the course table lists them, e.g. C(s, graphite), S₈, P₄), Hess's law from step equations, q from a given ΔH and a mass (or the mass for a given q) |
+| `MEASURE` | Count sig figs, a sig-fig calculator for mixed `+ − × ÷ ( )` (rule applied at each step), scientific notation ↔ decimal, compound units (g/cm³ → kg/m³, km/h → m/s), dosage by body weight (mg/kg × lb → mg → mL), isotope average mass and two-isotope abundances |
+| `GASMIX` | Gas collected over water (P_gas = P_total − P_H₂O, then moles and mass), mole fractions and partial pressures from grams, moles or particle counts in a sketch, total pressure from partial pressures |
+| `HEAT` | q = mcΔT for any variable, heat transfer between two objects (hot metal into water: solves an initial temperature, the final temperature, a mass or a c; "water rose 3 °C" can be typed as `d3`), coffee-cup ΔH, phase change q = nΔH, the course specific-heat / phase table |
+
+### Which files each program needs
+
+**Naming rule:** anything starting with `ZZ` is a shared support module,
+never a program to run. The prefix also sorts them to the bottom of the
+calculator's program list, out of the way. There are twelve: `ZZCHEM`
+(the original shared logic, formerly `CHEMCORE`), `ZZFORM`, `ZZUI`,
+`ZZSTO`, `ZZBOND`, `ZZRXN`, `ZZATOM`, `ZZTHERM`, `ZZHEAT`, `ZZMEAS`,
+`ZZNAME` and `ZZHESS`.
+
+| Program | Also needs |
+|---|---|
+| `MOLAR` | ZZFORM, ZZUI, ZZNAME |
+| `STOICH`, `GAS`, `EMPIRIC`, `GASMIX` | ZZFORM, ZZUI, ZZSTO |
+| `BONDS` | ZZFORM, ZZUI, ZZBOND |
+| `SIGMAPI` | ZZFORM, ZZUI, ZZBOND |
+| `RXN` | ZZFORM, ZZUI, ZZRXN |
+| `SHAPE` | ZZFORM, ZZUI, ZZATOM |
+| `QNUM` | ZZFORM, ZZUI, ZZATOM, ZZCHEM |
+| `THERMO` | ZZFORM, ZZUI, ZZTHERM, ZZHESS |
+| `MEASURE` | ZZFORM, ZZUI, ZZMEAS |
+| `HEAT` | ZZFORM, ZZUI, ZZHEAT |
+
+Simplest option: send every `.py` file in the top folder (29 files).
+The `tests/` and `extras/` folders stay on the computer.
+
+### Typing on the calculator
+
+- **Element symbols are case-sensitive**: `Co` is cobalt, `CO` is carbon monoxide.
+- **Charges** use `^`: `SO4^2-`, `Co^2+`. Short forms like `NH4+`, `Fe3+` and `SO42-` also work for a single ion. Inside an equation, always use `^`.
+- **Equations** use `->` or `=` between the two sides: `H2SO4 + NaOH -> Na2SO4 + H2O`.
+- **Units** follow the number: `760. mmHg`, `145 mL`, `50.0 C`, `5.24 mg`, `275 mL 0.725 M`.
+- **Unknowns**: type `x` (or `?`).
+- **Triple bonds**: `#`, or `~` / `%` if `#` is hard to reach. Double bonds use `=`. Write C=O groups in a chain as a branch: `CH3C(=O)OH`.
+- **Sig figs come from what you type.** `50.` has 2, `50` has 1, `760.` has 3. Answers are rounded to match. Table values (bond energies, IE, EA) are treated as exact to the ones place.
+
+### Known limits
+
+- `SHAPE` handles one central atom. For chains (C₂H₆, H₂O₂) use `SIGMAPI`.
+- `BONDS` defaults are the course bond-energy table (61 bonds). When a question supplies its own values (like the acetylene problem), type them at each prompt; ENTER keeps the table value.
+- Solubility follows the course "General solubility rules" sheet (so CaF₂ is insoluble and Ca(OH)₂ soluble); pairs the course solubility *table* marks "slight" get a note. The activity series is the course list (Li … Pd, Au).
+- Constants come from the course "Fundamental constants" sheet (R = 0.0820574 and 8.31446, h = 6.62607×10⁻³⁴, N_A = 6.02214×10²³). Units cover every SI prefix on the course prefix table plus lb, oz, ton, t, Da/u, in, ft, yd, mi, qt, fl oz (`floz`), gal, eV, cal, N, W, atm, torr, mmHg, bar, psi.
+- `THERMO` uses the course table exactly as printed. A few entries look unusual next to other references (Ca²⁺(g) −1913.107, Cr³⁺(aq) −1971.0, SrCl₂ −1220.1 vs SrCO₃ −828.9, Al(OH)₃ ΔG°f −1147.25, Hg(s) −2.29, HBr(g) has no ΔH°f). They are kept because the answer keys use them; THERMO asks you to type a value the table leaves blank.
+- `GASMIX` asks for the vapor pressure of water; no table is built in. A number typed without a unit means atm (pressure) and K (temperature), the same as `GAS`. Send the course vapor-pressure table and it can be added.
+- Atomic size and ionization-energy ordering follow the periodic trend (position in the table). Pairs the trend can't decide are flagged, and the real IE exceptions (Be > B, N > O, Mg > Al, P > S) are printed as warnings.
+- Formation reactions write sulfur as S₈ and phosphorus as P₄ because that is how the course table lists them; ALEKS sometimes writes S(s).
+- Hess's law matches species by formula and state; if any equation leaves states off, states are ignored for all of them.
+- `HEAT`: zinc and other metals not on the specific-heat sheet are asked for; problems give their c.
+- The largest-dipole comparison in `SHAPE` is an estimate: polar shape plus largest ΔEN.
+
+### Testing on the desktop
+
+```
+python tests/test_exam.py   # 184 checks: exam questions, course tables, review topics
+python tests/test_ui.py     # drives all 14 programs (incl. ASTART) by keystroke
+python tests/test_fuzz.py   # 1280 runs typing junk at every prompt: no tracebacks
+python tests/lint_ti.py     # flags Python features TI's build lacks
+```
+
+`test_ui.py` runs each program exactly as the calculator would (importing
+it runs it), feeds keystrokes to `input()`, and checks that answers appear,
+that nothing crashes, and that no printed line is wider than 32 columns.
+Add `-v` to see the full transcripts. `test_fuzz.py` answers every prompt
+of every menu item with blanks, letters, `0`, `999`, `1e999` and so on;
+each program must report the problem and return to its menu.
+
+### First upload checklist
+
+Send `extras/SHELLCHK.py` once and run it first. It needs no other files, and in about 30 seconds it
+answers what the desktop cannot:
+
+1. **Shell size.** The programs assume 32 columns and pause every 9
+   lines. If the shell is smaller, change `WIDTH` in `ZZFORM.py` and
+   `PAGE` in `ZZUI.py`. GAS's menu is 11 lines, so its title may
+   scroll off.
+2. **Float precision.** The rounding code is written to survive
+   single-precision floats, but SHELLCHK reports which you have.
+3. **Typing.** `input()` itself, lowercase letters, and the symbols
+   `^ # ~ % [ ] : = - > ( )`. `x` works wherever `?` is asked for, and
+   `~` or `%` work wherever `#` is.
+4. **Memory.** `ZZFORM.py` (about 36 KB) is the largest file in the
+   suite, and every exam tool imports it. MicroPython compiles each file
+   on the device, so if SHELLCHK reports `OUT OF MEMORY` loading it,
+   every tool will fail at its first import. The fix is to split ZZFORM
+   (move ions, oxidation states and equations into their own module).
+
+Then run `MOLAR`, which loads the fewest modules, and finally `QNUM`, which
+loads the most (it also loads ZZCHEM, about 90 KB of source in all).
 
 ### About the file names
 
@@ -35,7 +161,7 @@ find the Evo's naming rule stated anywhere in TI's published
 documentation, so this is the conservative choice, not a verified one.
 
 If the Evo does accept long lowercase names, renaming is safe: the only
-coupling is the line `from CHEMCORE import *` at the top of each
+coupling is the line `from ZZCHEM import *` at the top of each
 program. Rename the file and that line together.
 
 ## Controls
@@ -51,18 +177,18 @@ program. Rename the file and that line together.
                  subshell, LEFT/RIGHT step between elements,
                  CLEAR goes back.
 
-**ORBITAL** — pick "Type notation" and enter something like `2p4`, or
+**ORBITAL** (in `extras/`) — pick "Type notation" and enter something like `2p4`, or
 "Build with arrows" to assemble the subshell without the keyboard.
 ENTER replays the animation, CLEAR returns to the menu.
 
 **RYDBERG** — arrow keys throughout. In a worked answer, ENTER shows
 the visible-spectrum bar and UP/DOWN scrolls back through the steps.
 
-**HYBRID** — the chart maps 2–6 total regions (sigma bonds plus lone
+**HYBRID** (in `extras/`) — the chart maps 2–6 total regions (sigma bonds plus lone
 pairs) to hybridization and electron-domain geometry. UP/DOWN highlights
 a row, ENTER explains how to count regions, and CLEAR exits.
 
-**VSEPR** — the worksheet chart maps total electron regions (sigma bonds
+**VSEPR** (in `extras/`) — the worksheet chart maps total electron regions (sigma bonds
 plus lone pairs) against central-atom lone pairs. The selected cell shows
 AXmEn, molecular shape, approximate bond angle, hybridization, and a
 schematic. Arrow keys move among the valid cells; ENTER shows a short
@@ -95,7 +221,7 @@ Lawrencium is *not* in that list. PubChem gives Lr as
 `[Rn] 5f14 6d1 7s2`, which is what plain Aufbau already produces, so it
 needs no correction. Some texts print the 2015 measured
 `[Rn] 5f14 7s2 7p1` instead — if your course uses that, add it to
-`EXCEPTIONS` in `CHEMCORE.py`.
+`EXCEPTIONS` in `ZZCHEM.py`.
 
 Configurations are written in **filling order** (`4s` before `3d`),
 which is the order the course asks you to write them in.
@@ -114,11 +240,11 @@ had.
 
 ## How this was verified
 
-`CHEMCORE.py` is plain Python with no calculator imports, so it can be
+`ZZCHEM.py` is plain Python with no calculator imports, so it can be
 exercised directly:
 
 ```python
-from CHEMCORE import *
+from ZZCHEM import *
 config_string(electron_configuration(24))   # 1s2 2s2 2p6 3s2 3p6 4s1 3d5
 from_levels(3, 2)[0]                        # 656.3 nm, H-alpha
 ```
@@ -152,7 +278,7 @@ working Evo program:
 - Evo key codes: left 24, up 25, right 26, down 34, `2nd` 21,
   `clear` 45, `enter` 105
 - `from PROGRAM import *` is TI's cross-program import, and importing
-  **runs** the program — which is why `CHEMCORE.py` defines names and
+  **runs** the program — which is why `ZZCHEM.py` defines names and
   nothing else
 
 Two things are deliberately defensive:
