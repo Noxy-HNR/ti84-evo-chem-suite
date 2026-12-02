@@ -1,6 +1,6 @@
 """PTABLE.py -- graphical periodic table for the TI-84 Evo.
 
-Standalone program. Needs CHEMCORE.py on the calculator as well.
+Standalone program. Needs ZZCHEM.py on the calculator as well.
 
     LEFT/RIGHT   previous / next atomic number
     ZOOM/TRACE   jump 10 at a time
@@ -17,7 +17,7 @@ for that element's outermost subshell.
 import ti_draw as d
 import ti_system as tis
 
-from CHEMCORE import *
+from ZZCHEM import *
 
 # Key codes for the Evo keypad. These are the values the hardware
 # actually returns -- the TI-84 Plus CE uses a different set, so its

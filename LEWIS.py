@@ -7,7 +7,7 @@ draws the selected Lewis structure directly; CLEAR returns to the menu.
 import math
 import ti_draw as d
 import ti_system as tis
-from CHEMCORE import *
+from ZZCHEM import *
 
 LEFT = 24
 UP = 25
@@ -127,7 +127,7 @@ def draw_menu(selected):
 
 def draw_editor(slots, focus, charge, count_mode, message):
     screen()
-    header("CUSTOM FORMULA")
+    header("CUSTOM ZZFORM")
     color(BLACK)
     d.draw_text(8, 45, "Four element types; counts 0-6")
     for i in range(4):
@@ -284,7 +284,7 @@ def draw_structure(result, formula, resonance_index):
 
 def draw_error(message):
     screen()
-    header("CANNOT DRAW FORMULA")
+    header("CANNOT DRAW ZZFORM")
     color(RED)
     d.draw_text(8, 57, message[:30])
     color(BLACK)
