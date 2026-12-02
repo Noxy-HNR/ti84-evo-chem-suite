@@ -15,6 +15,7 @@ from ZZFORM import wrap, parse_num, Num, WIDTH, unit_info
 PAGE = 9
 _count = [0]
 JUMP = [0]      # set by ASTART: open this menu item first
+ONCE = [False]  # set by ASTART: return after that one item
 
 
 class Back(Exception):
@@ -186,3 +187,6 @@ def run(title, options, handlers):
             pause()
         except Back:
             pass
+        if ONCE[0]:
+            ONCE[0] = False
+            return

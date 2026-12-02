@@ -3,11 +3,13 @@
 ## Start here: `ASTART`
 
 On the calculator, run **`ASTART`** (it sorts to the top of the file
-list). It asks for one of the six ALEKS topics, then lists the question
-types in that topic, each with the program and menu item that answers
-it. Pick one and ASTART opens that program straight at that item; when
-you exit the program (`0`), you are back in ASTART. Option `7` searches
-by keyword (`redox`, `dilution`, `Hess`...).
+list). Pick a topic; the bigger topics then ask for a group (Reactions:
+Equations + products, Acids + redox, Moles + yield, Solutions). Then pick
+the kind of question in plain words, such as "Reactant in solution".
+ASTART opens the right program already on that step, and after that one
+problem you land back on the same list. Every list fits one screen
+(7 choices at most). Option `7` searches by a word (`redox`,
+`dilution`, `Hess`...), listing tools with that word in their name first.
 
 A printable 5 × 3 in index card, [`CHEATSHEET.html`](CHEATSHEET.html),
 lists each program with the questions it answers plus the typing rules.
