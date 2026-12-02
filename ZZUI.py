@@ -14,6 +14,7 @@ from ZZFORM import wrap, parse_num, Num, WIDTH, unit_info
 
 PAGE = 9
 _count = [0]
+JUMP = [0]      # set by ASTART: open this menu item first
 
 
 class Back(Exception):
@@ -158,7 +159,15 @@ def menu(title, options):
 def run(title, options, handlers):
     """Menu loop. Each handler runs until done or the user types q."""
     while True:
-        c = menu(title, options)
+        if 0 < JUMP[0] <= len(options):
+            c = JUMP[0]
+            JUMP[0] = 0
+            _count[0] = 0
+            rule(title + " " + str(c))
+            out(options[c - 1])
+        else:
+            JUMP[0] = 0
+            c = menu(title, options)
         if c == 0:
             return
         try:

@@ -1,33 +1,42 @@
 # CHEM 1450 suite — TI-84 Evo
 
-Six separate graphical programs plus one shared logic module, for the
-TI-84 Evo Python App, and thirteen text-based exam tools (see
-[Exam tools](#exam-tools-shell-programs)).
+## Start here: `ASTART`
 
-| File | What it is |
+On the calculator, run **`ASTART`** (it sorts to the top of the file
+list). It asks for one of the six ALEKS topics, then lists the question
+types in that topic, each with the program and menu item that answers
+it. Pick one and ASTART opens that program straight at that item; when
+you exit the program (`0`), you are back in ASTART. Option `7` searches
+by keyword (`redox`, `dilution`, `Hess`...).
+
+The same map is printable: [`CHEATSHEET.html`](CHEATSHEET.html). It is
+generated from ASTART's menus, so the two always agree
+(`python tools/make_sheet.py ASTART.py tools/sheet_template.html CHEATSHEET.html`).
+
+## What goes on the calculator
+
+Send every `.py` file in the top folder: **29 files**. 17 are programs
+(ASTART, 13 exam tools, and the graphical `PTABLE`, `RYDBERG` and
+`LEWIS`); the 12 named `ZZ...` are support modules that sort to the
+bottom of the list and are never run directly.
+
+`extras/` holds files that stay off the calculator during exams:
+`SHELLCHK` (send once to probe the device, then delete), `DIAG` (a
+drawing probe), and `ORBITAL`, `HYBRID` and `VSEPR`, whose content is
+now covered by QNUM (orbital box diagrams) and SHAPE (VSEPR and
+hybridization). They still work if you want them.
+
+| Graphical program | What it is |
 |---|---|
-| `ZZCHEM.py` | Shared logic. No `ti_draw` / `ti_system`. Runs on desktop Python. |
 | `PTABLE.py` | Graphical periodic table, cursor navigation, element detail. |
-| `ORBITAL.py` | Animated Hund's-rule orbital filling. |
 | `RYDBERG.py` | Rydberg / photon-energy solver, worked out step by step. |
-| `HYBRID.py` | Steric-number to hybridization and electron-geometry chart. |
-| `VSEPR.py` | Interactive chart of electron regions, lone pairs, molecular shape, and hybridization. |
 | `LEWIS.py` | Formula-driven Lewis structure builder with worksheet steps and resonance forms. |
 
-Each graphical program is standalone with its own screen loop. There is
-no launcher. Transfer all seven files; PTABLE, ORBITAL, RYDBERG and LEWIS
-use `from ZZCHEM import *`, while HYBRID and VSEPR are self-contained.
-
-## Transferring
-
-Connect the Evo over USB-C, open TI Connect Evo, and send all seven
-`.py` files. Then open the Python App and run `PTABLE`, `ORBITAL`,
-`RYDBERG`, `HYBRID`, `VSEPR` or `LEWIS`. PTABLE, ORBITAL, RYDBERG and
-LEWIS load `ZZCHEM` automatically.
+These use `from ZZCHEM import *` and run their own screen loop.
 
 ## Exam tools (shell programs)
 
-Thirteen more programs for the calculation-heavy exam questions. Unlike the
+Thirteen programs for the calculation-heavy exam questions. Unlike the
 graphical tools above, these run in the Python **shell**: they use only
 `print()` and `input()` and never touch `ti_draw`. You type a formula or
 number, press ENTER, and the worked steps scroll by (they pause every 9
@@ -72,9 +81,8 @@ calculator's program list, out of the way. There are twelve: `ZZCHEM`
 | `MEASURE` | ZZFORM, ZZUI, ZZMEAS |
 | `HEAT` | ZZFORM, ZZUI, ZZHEAT |
 
-Simplest option: send every `.py` file in the top folder (32 files:
-17 programs to run, 12 `ZZ` modules, plus `HYBRID`, `DIAG` and `SHELLCHK`
-if you keep them). The `tests/` folder stays on the computer.
+Simplest option: send every `.py` file in the top folder (29 files).
+The `tests/`, `tools/` and `extras/` folders stay on the computer.
 
 ### Typing on the calculator
 
@@ -104,8 +112,8 @@ if you keep them). The `tests/` folder stays on the computer.
 
 ```
 python tests/test_exam.py   # 184 checks: exam questions, course tables, review topics
-python tests/test_ui.py     # drives all 13 programs with scripted keystrokes
-python tests/test_fuzz.py   # 1168 runs typing junk at every prompt: no tracebacks
+python tests/test_ui.py     # drives all 14 programs (incl. ASTART) by keystroke
+python tests/test_fuzz.py   # 1280 runs typing junk at every prompt: no tracebacks
 python tests/lint_ti.py     # flags Python features TI's build lacks
 ```
 
@@ -118,7 +126,7 @@ each program must report the problem and return to its menu.
 
 ### First upload checklist
 
-Run `SHELLCHK` first. It needs no other files, and in about 30 seconds it
+Send `extras/SHELLCHK.py` once and run it first. It needs no other files, and in about 30 seconds it
 answers what the desktop cannot:
 
 1. **Shell size.** The programs assume 32 columns and pause every 9
@@ -166,18 +174,18 @@ program. Rename the file and that line together.
                  subshell, LEFT/RIGHT step between elements,
                  CLEAR goes back.
 
-**ORBITAL** — pick "Type notation" and enter something like `2p4`, or
+**ORBITAL** (in `extras/`) — pick "Type notation" and enter something like `2p4`, or
 "Build with arrows" to assemble the subshell without the keyboard.
 ENTER replays the animation, CLEAR returns to the menu.
 
 **RYDBERG** — arrow keys throughout. In a worked answer, ENTER shows
 the visible-spectrum bar and UP/DOWN scrolls back through the steps.
 
-**HYBRID** — the chart maps 2–6 total regions (sigma bonds plus lone
+**HYBRID** (in `extras/`) — the chart maps 2–6 total regions (sigma bonds plus lone
 pairs) to hybridization and electron-domain geometry. UP/DOWN highlights
 a row, ENTER explains how to count regions, and CLEAR exits.
 
-**VSEPR** — the worksheet chart maps total electron regions (sigma bonds
+**VSEPR** (in `extras/`) — the worksheet chart maps total electron regions (sigma bonds
 plus lone pairs) against central-atom lone pairs. The selected cell shows
 AXmEn, molecular shape, approximate bond angle, hybridization, and a
 schematic. Arrow keys move among the valid cells; ENTER shows a short
