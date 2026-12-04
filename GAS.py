@@ -1,14 +1,15 @@
 """GAS.py -- ideal gas law, gas molar mass/density, combined gas law,
 Maxwell-Boltzmann speeds, Graham's law.
 
-Shell program. Needs ZZFORM, ZZUI and ZZSTO on the calculator.
+Shell program. Needs ZZELEM, ZZGASL, ZZNUM and ZZUI on the calculator.
 Units can follow a number: 760. mmHg, 145 mL, 50.0 C, 101.3 kPa.
 Type ? for the unknown, q to return to the menu.
 """
 
-from ZZFORM import molar_mass, fnum, g, exact
+from ZZNUM import fnum, g, exact
+from ZZELEM import molar_mass
 from ZZUI import out, lines, ask, ask_num, ask_qty, run
-from ZZSTO import (ideal_gas, gas_molar_mass, gas_density,
+from ZZGASL import (ideal_gas, gas_molar_mass, gas_density,
                    combined_gas, mb_speeds, mb_fraction, mb_ratio,
                    graham, rms_solve, P_UNITS, V_UNITS, T_UNITS, N_UNITS)
 

@@ -1,14 +1,14 @@
 """QNUM.py -- quantum numbers, configuration -> element, atom facts,
 electronegativity order and bond polarity.
 
-Shell program. Needs ZZFORM, ZZUI, ZZATOM and ZZCHEM on the
+Shell program. Needs ZZCHEM, ZZELEM, ZZNUM, ZZQN and ZZUI on the
 calculator. Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import (zof, sym_of, en_of, parse_ion, parse_num, unit_info,
-                    fmt, NA, H_PLANCK, C_LIGHT)
+from ZZNUM import parse_num, unit_info, fmt, NA, H_PLANCK, C_LIGHT
+from ZZELEM import zof, sym_of, en_of
 from ZZUI import out, lines, ask, ask_int, split_num_unit, run
-from ZZATOM import (check_qn, parse_subshell, sets_for,
+from ZZQN import (check_qn, parse_subshell, sets_for,
                       count_electrons, config_element, en_order,
                       bond_type, LETTERS)
 import ZZCHEM as CC
@@ -99,6 +99,7 @@ def do_atom():
     A, t = _mass_no(t)
     q = 0
     if t[-1:] in "+-":
+        from ZZION import parse_ion     # load ions only for a charge
         base, q = parse_ion(t)
     else:
         base = t

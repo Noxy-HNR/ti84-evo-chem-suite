@@ -1,13 +1,16 @@
 """THERMO.py -- standard enthalpy, entropy and free energy of reaction
 from the course table of dHf, dGf and S values.
 
-Shell program. Needs ZZFORM, ZZUI and ZZTHERM on the calculator.
+Shell program. Needs ZZELEM, ZZEQN, ZZHESS, ZZNUM, ZZTHERM and ZZUI on
+the calculator.
 Type species with states: CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)
 Ions: Al^3+(aq), SO4^2-(aq). Type q to return to the menu.
 """
 
-from ZZFORM import (parse_equation, check_balance, balanced, molar_mass, parse_num, parse_table, div, mul,
-                    exact, times, fdp, fnum, fmt, g, Num, strip_state)
+from ZZNUM import (parse_num, parse_table, div, mul, exact, times, fdp,
+                   fnum, fmt, g, Num)
+from ZZELEM import molar_mass, strip_state
+from ZZEQN import parse_equation, check_balance, balanced
 from ZZUI import out, lines, ask, ask_num, ask_yes, ask_qty, run
 from ZZTHERM import (find, reaction, gibbs_at, crossover, spontaneity,
                      k_from_dg, formation)

@@ -10,7 +10,7 @@ shell and never touch ti_draw. No side effects on import.
   menu(...)       numbered menu, returns the choice (0 = exit)
 """
 
-from ZZFORM import wrap, parse_num, Num, WIDTH, unit_info
+from ZZNUM import wrap, parse_num, Num, WIDTH, unit_info
 
 PAGE = 9
 _count = [0]
@@ -132,7 +132,7 @@ def ask_qty(prompt, dim, default, unknown_ok=False, blank_ok=False):
 
 
 def to_base(n, factor):
-    from ZZFORM import add, exact, scale
+    from ZZNUM import add, exact, scale
     if factor == "C":
         return add(n, exact(273.15))
     if factor == "F":

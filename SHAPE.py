@@ -1,13 +1,13 @@
 """SHAPE.py -- Lewis structure summary, formal charges, VSEPR shape,
 hybridization and polarity for one-central-atom species.
 
-Shell program. Needs ZZFORM, ZZUI and ZZATOM on the calculator.
+Shell program. Needs ZZATOM, ZZELEM, ZZNUM and ZZUI on the calculator.
 Charges: NH4+, SO4^2-, PCl4-. Type q to return to the menu.
 Handles odd-electron species (NO, NO2) and expanded octets.
 For chains (C2H6, H2O2) use SIGMAPI instead.
 """
 
-from ZZFORM import signed
+from ZZNUM import signed
 from ZZUI import out, lines, ask, run
 from ZZATOM import (analyze, lewis_options, form_text, vsepr)
 

@@ -7,9 +7,10 @@ shows each value it needs and lets you type a different one, for
 questions that supply their own numbers.
 """
 
-from ZZFORM import (Num, exact, add, scale, times, neg, fnum, fdp, g, fmt,
-                     parse_formula, counts_of, valence_of, zof, group_z,
-                     _read_int, signed)
+from ZZNUM import (Num, exact, add, scale, times, neg, fnum, fdp, g, fmt,
+                   signed)
+from ZZELEM import (parse_formula, counts_of, valence_of, zof, group_z,
+                    _read_int)
 
 # ----------------------------------------------------------------------
 # Bonds
