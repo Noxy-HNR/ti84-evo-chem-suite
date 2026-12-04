@@ -22,7 +22,7 @@ the graphics screen up for the whole program.
 import ti_draw as d
 import ti_system as tis
 
-from ZZCHEM import *
+from ZZRYD import *
 
 LEFT = 24
 UP = 25

@@ -9,8 +9,9 @@ name|formula|Tm (C)|Tb (C)|c (J/g C)|dHfus (kJ/mol)|dHvap (kJ/mol)
 give their c, and the program asks for it.
 """
 
-from ZZFORM import (Num, exact, parse_num, parse_formula, add, neg, mul,
-                    div, fnum, fdp, g, fmt, molar_mass)
+from ZZNUM import (Num, exact, parse_num, add, neg, mul, div, fnum, fdp, g,
+                   fmt)
+from ZZELEM import parse_formula, molar_mass
 
 PHASE = (
     "acetic acid|CH3CO2H|17.0|117.9|2.053|11.73|23.7",

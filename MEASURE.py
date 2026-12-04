@@ -1,11 +1,11 @@
 """MEASURE.py -- sig figs, scientific notation, compound units,
 dosage by weight, isotope average mass.
 
-Shell program. Needs ZZFORM, ZZUI and ZZMEAS on the calculator.
+Shell program. Needs ZZMEAS, ZZNUM and ZZUI on the calculator.
 Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import Num, parse_num, fnum, fdp
+from ZZNUM import Num, parse_num, fnum, fdp
 from ZZUI import out, lines, ask, ask_num, split_num_unit, run
 from ZZMEAS import (sf_calc, describe_sf, to_sci, to_decimal,
                     convert_compound, dosage, dose_volume,

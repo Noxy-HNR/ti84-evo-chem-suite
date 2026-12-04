@@ -1,13 +1,13 @@
 """MOLAR.py -- molar mass, composition, valence e-, oxidation states,
 ionic formulas. Shell program: run it from the Python app.
 
-Needs ZZFORM.py and ZZUI.py on the calculator.
+Needs ZZELEM, ZZION, ZZNAME, ZZNUM and ZZUI on the calculator.
 Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import (molar_mass, percent_comp, total_valence,
-                     oxidation_states, ionic_formula, ionic_name,
-                     parse_num, div, mul, exact, fnum, g)
+from ZZNUM import parse_num, div, mul, exact, fnum, g
+from ZZELEM import molar_mass, percent_comp, total_valence
+from ZZION import oxidation_states, ionic_formula, ionic_name
 from ZZUI import out, lines, ask, ask_num, run
 from ZZNAME import name_any, formula_from_name, element_pair
 

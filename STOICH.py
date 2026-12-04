@@ -1,6 +1,7 @@
 """STOICH.py -- balance, limiting reagent, % yield, solutions.
 
-Shell program. Needs ZZFORM, ZZUI and ZZSTO on the calculator.
+Shell program. Needs ZZELEM, ZZEQN, ZZGASL, ZZNUM, ZZSTO and ZZUI on the
+calculator.
 Type q at any prompt to return to the menu.
 
 Equations: H2SO4 + NaOH -> Na2SO4 + H2O  (or = instead of ->).
@@ -8,14 +9,15 @@ Ion charges in equations use ^ : Co^2+ , NO3^-
 Amounts: 8.8   8.8 g   0.20 mol   275 mL 0.725 M
 """
 
-from ZZFORM import (parse_equation, check_balance, parse_num, scale,
-                    fnum, fmt, fdp, g, exact, div, mul, add, Num,
-                    convert, unit_info, molar_mass)
+from ZZNUM import (parse_num, scale, fnum, fmt, fdp, g, exact, div, mul,
+                   add, Num, convert, unit_info)
+from ZZELEM import molar_mass
+from ZZEQN import parse_equation, check_balance, balanced
 from ZZUI import (out, lines, ask, ask_num, ask_int, ask_yes, ask_qty,
                   run, split_num_unit)
-from ZZSTO import (balanced, amount_to_mol, limiting,
-                     ion_molarities, dilution, density_solve, ideal_gas,
-                     P_UNITS, T_UNITS, V_UNITS)
+from ZZSTO import (amount_to_mol, limiting, ion_molarities, dilution,
+                   density_solve)
+from ZZGASL import ideal_gas, P_UNITS, T_UNITS, V_UNITS
 
 
 def do_balance():

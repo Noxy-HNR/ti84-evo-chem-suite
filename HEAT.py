@@ -1,13 +1,13 @@
 """HEAT.py -- calorimetry and heat transfer.
 
-Shell program. Needs ZZFORM, ZZUI and ZZHEAT on the calculator.
+Shell program. Needs ZZELEM, ZZHEAT, ZZNUM and ZZUI on the calculator.
 Temperatures in C (a K value works too: 298 K). x = unknown.
 Water by volume: 250 mL is read as 250 g (1.00 g/mL).
 Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import (Num, exact, parse_num, add, fnum, fdp, g, unit_info,
-                    molar_mass)
+from ZZNUM import Num, exact, parse_num, add, fnum, fdp, g, unit_info
+from ZZELEM import molar_mass
 from ZZUI import (out, lines, ask, ask_num, ask_qty, split_num_unit, run)
 from ZZHEAT import (find, solve_q, transfer, transfer_dt, coffee_cup,
                     phase_change)

@@ -1,12 +1,15 @@
 """RXN.py -- predict products, precipitates, net ionic equations,
 activity series, acid facts.
 
-Shell program. Needs ZZFORM, ZZUI and ZZRXN on the calculator.
+Shell program. Needs ZZELEM, ZZEQN, ZZION, ZZNUM, ZZRXN and ZZUI on the
+calculator.
 Type q at any prompt to return to the menu.
 Add (s) to force a solid reactant: FeSO3(s)
 """
 
-from ZZFORM import parse_equation, split_ionic, balanced, charge_text
+from ZZELEM import charge_text
+from ZZION import split_ionic
+from ZZEQN import parse_equation, balanced
 from ZZUI import out, lines, ask, run
 from ZZRXN import (predict, equations, precipitates, solubility,
                      ACTIVITY, acid_info, state_of, redox, classify)

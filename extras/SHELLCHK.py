@@ -4,7 +4,7 @@ Answers the questions the desktop tests cannot:
   1. how wide and tall the shell is
   2. whether floats are double precision
   3. whether input() works and which symbols the keypad can type
-  4. how much memory is free, and whether ZZFORM loads
+  4. how much memory is free, and how much each support file needs
 
 Uses only print() and input(). Nothing here is needed afterwards.
 """
@@ -37,24 +37,46 @@ print("lowercase ok: " + ("yes" if "e" in got else "NO"))
 
 print("")
 print("== memory ==")
+# Loads each support file on its own (then unloads it) and reports how
+# much memory it took. Write down the numbers, or photograph the screen.
+import sys
 try:
     import gc
     gc.collect()
-    print("free before: " + str(gc.mem_free()))
+    free0 = gc.mem_free()
+    print("free: " + str(free0))
 except Exception as e:
+    gc = None
+    free0 = 0
     print("gc not available: " + str(e))
-try:
-    import ZZFORM
-    print("ZZFORM loaded ok")
-    print("Fe2(CO3)3 = " + ("%.2f" % ZZFORM.molar_mass("Fe2(CO3)3")[0]))
+MODS = ("ZZNUM", "ZZELEM", "ZZUI", "ZZGASL", "ZZSTO", "ZZEQN", "ZZION",
+        "ZZQN", "ZZCHEM", "ZZATOM", "ZZBOND", "ZZRXN", "ZZTHERM",
+        "ZZHEAT", "ZZMEAS", "ZZMENU")
+worst = 0
+n = 0
+for m in MODS:
+    before = list(sys.modules.keys())
     try:
-        import gc
+        __import__(m)
+        used = (free0 - gc.mem_free()) if gc else 0
+        if used > worst:
+            worst = used
+        line = m + " ok, uses " + str(used)
+    except MemoryError:
+        line = m + " OUT OF MEMORY"
+    except ImportError:
+        line = m + " not on calc"
+    except Exception as e:
+        line = m + " " + type(e).__name__
+    for k in list(sys.modules.keys()):
+        if k not in before:
+            del sys.modules[k]
+    if gc:
         gc.collect()
-        print("free after: " + str(gc.mem_free()))
-    except Exception:
-        pass
-except MemoryError:
-    print("ZZFORM: OUT OF MEMORY")
-except Exception as e:
-    print("ZZFORM failed: " + str(e))
+    print(line)
+    n += 1
+    if n % 8 == 0:
+        input("  ...ENTER")
+print("largest load: " + str(worst))
+print("free at start: " + str(free0))
 print("Done. Report what you saw.")

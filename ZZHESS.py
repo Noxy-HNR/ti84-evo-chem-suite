@@ -5,7 +5,9 @@ equation (exact fractions, so reversals and x1/2 come out exactly),
 then adds the step enthalpies. Never run this file by itself.
 """
 
-from ZZFORM import (Num, parse_formula, strip_state, add, fdp, _split_species)
+from ZZNUM import Num, add, fdp
+from ZZELEM import parse_formula, strip_state
+from ZZEQN import _split_species
 
 
 # fractions are (num, den) with den > 0

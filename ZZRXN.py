@@ -7,10 +7,12 @@ the course table marks "slight" get a note. The activity series is the
 course "Metal activity series" (Li highest ... Au lowest).
 """
 
-from ZZFORM import (split_ionic, ionic_formula, charge_text, parse_formula,
-                     strip_state, is_metal, zof, group_z, balance,
-                     metal_info, _gcd, ion_lookup, oxidation_states,
-                     parse_equation, _split_species)
+from ZZNUM import _gcd
+from ZZELEM import (charge_text, parse_formula, strip_state, is_metal, zof,
+                    group_z)
+from ZZION import (split_ionic, ionic_formula, metal_info, ion_lookup,
+                   oxidation_states)
+from ZZEQN import balance, parse_equation, _split_species
 
 
 STRONG_ACIDS = ("HCl", "HBr", "HI", "HNO3", "HClO4", "HClO3", "H2SO4")

@@ -4,8 +4,8 @@ scientific notation, compound units, dosage and isotope averages.
 Never run this file by itself. No side effects on import.
 """
 
-from ZZFORM import (Num, parse_num, count_sf, add, mul, div, neg, fnum,
-                    fmt, fdp, g, unit_info)
+from ZZNUM import (Num, parse_num, count_sf, add, mul, div, neg, fnum, fmt,
+                   fdp, g, unit_info)
 
 
 # ----------------------------------------------------------------------

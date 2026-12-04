@@ -1,6 +1,6 @@
 """SIGMAPI.py -- count sigma and pi bonds, hybridization per atom.
 
-Shell program. Needs ZZFORM, ZZUI and ZZBOND on the calculator.
+Shell program. Needs ZZBOND, ZZELEM, ZZNUM and ZZUI on the calculator.
 Type q at any prompt to return to the menu.
 
 Condensed structures: HC#CCH2CH2C#CH, CH3CH2C#N, CH3C(=O)OH,

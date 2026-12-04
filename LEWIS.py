@@ -7,7 +7,7 @@ draws the selected Lewis structure directly; CLEAR returns to the menu.
 import math
 import ti_draw as d
 import ti_system as tis
-from ZZCHEM import *
+from ZZLEWB import *
 
 LEFT = 24
 UP = 25

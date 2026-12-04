@@ -1,15 +1,17 @@
 """GASMIX.py -- gas collected over water, mole fractions and partial
 pressures (Dalton's law).
 
-Shell program. Needs ZZFORM, ZZUI and ZZSTO on the calculator.
+Shell program. Needs ZZELEM, ZZGASL, ZZNUM, ZZSTO and ZZUI on the
+calculator.
 Units can follow a number: 755 torr, 250. mL, 25.0 C, 101.3 kPa.
 Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import (Num, molar_mass, add, neg, div, mul, exact, fnum, fmt,
-                    g, parse_num)
+from ZZNUM import Num, add, neg, div, mul, exact, fnum, fmt, g, parse_num
+from ZZELEM import molar_mass
 from ZZUI import out, lines, ask, ask_qty, split_num_unit, run
-from ZZSTO import ideal_gas, amount_to_mol
+from ZZGASL import ideal_gas
+from ZZSTO import amount_to_mol
 
 
 def _atm_text(p):
@@ -87,7 +89,7 @@ def do_fraction():
 
 def ask_qty_text(t):
     """'2.50 atm' -> ((Num atm, factor back to typed unit, unit), unit)."""
-    from ZZFORM import unit_info
+    from ZZNUM import unit_info
     num, unit = split_num_unit(t)
     n = parse_num(num)
     if not unit:

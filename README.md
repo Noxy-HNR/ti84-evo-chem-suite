@@ -18,10 +18,11 @@ card, or print on letter paper and cut it out.
 
 ## What goes on the calculator
 
-Send every `.py` file in the top folder: **29 files**. 17 are programs
+Send every `.py` file in the top folder: **38 files**. 17 are programs
 (ASTART, 13 exam tools, and the graphical `PTABLE`, `RYDBERG` and
-`LEWIS`); the 12 named `ZZ...` are support modules that sort to the
-bottom of the list and are never run directly.
+`LEWIS`); the 21 named `ZZ...` are support modules that sort to the
+bottom of the list and are never run directly. If an older upload put
+`ZZFORM.py` on the calculator, delete it: it has been split up.
 
 `extras/` holds files that stay off the calculator during exams:
 `SHELLCHK` (send once to probe the device, then delete), `DIAG` (a
@@ -35,7 +36,8 @@ hybridization). They still work if you want them.
 | `RYDBERG.py` | Rydberg / photon-energy solver, worked out step by step. |
 | `LEWIS.py` | Formula-driven Lewis structure builder with worksheet steps and resonance forms. |
 
-These use `from ZZCHEM import *` and run their own screen loop.
+PTABLE loads `ZZCHEM`, RYDBERG loads `ZZRYD` and LEWIS loads `ZZLEWB`;
+each runs its own screen loop.
 
 ## Exam tools (shell programs)
 
@@ -66,25 +68,36 @@ at any prompt goes back to the menu.
 
 **Naming rule:** anything starting with `ZZ` is a shared support module,
 never a program to run. The prefix also sorts them to the bottom of the
-calculator's program list, out of the way. There are twelve: `ZZCHEM`
-(the original shared logic, formerly `CHEMCORE`), `ZZFORM`, `ZZUI`,
-`ZZSTO`, `ZZBOND`, `ZZRXN`, `ZZATOM`, `ZZTHERM`, `ZZHEAT`, `ZZMEAS`,
-`ZZNAME` and `ZZHESS`.
+calculator's program list, out of the way.
+
+The support code is cut into many small files on purpose. The calculator
+compiles a whole file at once when it loads it, and the first upload hit
+a MemoryError loading the old 42 KB `ZZFORM`. Now no support file is over
+18 KB, each tool loads only the pieces it uses, and ASTART unloads its own
+menus (`ZZMENU`) before it opens a tool.
 
 | Program | Also needs |
 |---|---|
-| `MOLAR` | ZZFORM, ZZUI, ZZNAME |
-| `STOICH`, `GAS`, `EMPIRIC`, `GASMIX` | ZZFORM, ZZUI, ZZSTO |
-| `BONDS` | ZZFORM, ZZUI, ZZBOND |
-| `SIGMAPI` | ZZFORM, ZZUI, ZZBOND |
-| `RXN` | ZZFORM, ZZUI, ZZRXN |
-| `SHAPE` | ZZFORM, ZZUI, ZZATOM |
-| `QNUM` | ZZFORM, ZZUI, ZZATOM, ZZCHEM |
-| `THERMO` | ZZFORM, ZZUI, ZZTHERM, ZZHESS |
-| `MEASURE` | ZZFORM, ZZUI, ZZMEAS |
-| `HEAT` | ZZFORM, ZZUI, ZZHEAT |
+| `ASTART` | ZZMENU, plus whatever the chosen tool needs |
+| `MEASURE` | ZZNUM, ZZUI, ZZMEAS |
+| `MOLAR` | ZZNUM, ZZUI, ZZELEM, ZZION, ZZNAME |
+| `STOICH` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZSTO, ZZGASL |
+| `EMPIRIC` | ZZNUM, ZZUI, ZZELEM, ZZEMP |
+| `GAS` | ZZNUM, ZZUI, ZZELEM, ZZGASL |
+| `GASMIX` | ZZNUM, ZZUI, ZZELEM, ZZGASL, ZZSTO |
+| `RXN` | ZZNUM, ZZUI, ZZELEM, ZZION, ZZEQN, ZZRXN |
+| `QNUM` | ZZNUM, ZZUI, ZZELEM, ZZQN, ZZCHEM |
+| `SHAPE` | ZZNUM, ZZUI, ZZELEM, ZZATOM |
+| `SIGMAPI` | ZZNUM, ZZUI, ZZELEM, ZZBOND |
+| `BONDS` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZBOND |
+| `HEAT` | ZZNUM, ZZUI, ZZELEM, ZZHEAT |
+| `THERMO` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZTHERM, ZZHESS |
+| `PTABLE` / `RYDBERG` / `LEWIS` | ZZCHEM / ZZRYD / ZZLEWB |
 
-Simplest option: send every `.py` file in the top folder (29 files).
+Typing a short-form charge such as `NH4+` also loads `ZZION` on the spot,
+so keep every file on the calculator.
+
+Simplest option: send every `.py` file in the top folder (38 files).
 The `tests/` and `extras/` folders stay on the computer.
 
 ### Typing on the calculator
@@ -133,7 +146,7 @@ Send `extras/SHELLCHK.py` once and run it first. It needs no other files, and in
 answers what the desktop cannot:
 
 1. **Shell size.** The programs assume 32 columns and pause every 9
-   lines. If the shell is smaller, change `WIDTH` in `ZZFORM.py` and
+   lines. If the shell is smaller, change `WIDTH` in `ZZNUM.py` and
    `PAGE` in `ZZUI.py`. GAS's menu is 11 lines, so its title may
    scroll off.
 2. **Float precision.** The rounding code is written to survive
@@ -141,14 +154,12 @@ answers what the desktop cannot:
 3. **Typing.** `input()` itself, lowercase letters, and the symbols
    `^ # ~ % [ ] : = - > ( )`. `x` works wherever `?` is asked for, and
    `~` or `%` work wherever `#` is.
-4. **Memory.** `ZZFORM.py` (about 36 KB) is the largest file in the
-   suite, and every exam tool imports it. MicroPython compiles each file
-   on the device, so if SHELLCHK reports `OUT OF MEMORY` loading it,
-   every tool will fail at its first import. The fix is to split ZZFORM
-   (move ions, oxidation states and equations into their own module).
-
-Then run `MOLAR`, which loads the fewest modules, and finally `QNUM`, which
-loads the most (it also loads ZZCHEM, about 90 KB of source in all).
+4. **Memory.** SHELLCHK loads each support file on its own and prints
+   how much memory it used, then the largest load and the free memory
+   at the start. Send those numbers back if any tool still reports
+   out of memory. If one does, run that tool straight from the file
+   list instead of through ASTART: ASTART frees its menus first, but
+   its own small loop still stays in memory.
 
 ### About the file names
 

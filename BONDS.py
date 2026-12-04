@@ -1,13 +1,16 @@
 """BONDS.py -- reaction enthalpy from bond energies, Born-Haber
 cycles, bond length/strength ranking.
 
-Shell program. Needs ZZFORM, ZZUI and ZZBOND on the calculator.
+Shell program. Needs ZZBOND, ZZELEM, ZZEQN, ZZNUM and ZZUI on the
+calculator.
 Bonds are typed C-H, C=O, C#C (# or ~ for triple).
 Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import (parse_table, parse_num, molar_mass, div, mul,
-                     exact, times, fnum, fdp, g, Num, balanced)
+from ZZNUM import (parse_table, parse_num, div, mul, exact, times, fnum,
+                   fdp, g, Num)
+from ZZELEM import molar_mass
+from ZZEQN import balanced
 from ZZUI import out, lines, ask, ask_num, ask_yes, run
 from ZZBOND import (molecule_bonds, parse_bond_list, needed_bonds,
                       bond_enthalpy, bond_default, bond_key, rank_bonds,

@@ -10,10 +10,11 @@ A state like s;graphite carries the table's form label.
 """
 
 import math
-from ZZFORM import (Num, parse_formula, parse_num, strip_state, add, neg,
-                    times, fdp, fnum, fmt, g, exact, div, mul, signed)
+from ZZNUM import (Num, parse_num, add, neg, times, fdp, fnum, fmt, g,
+                   exact, div, mul, signed)
+from ZZELEM import parse_formula, strip_state
 
-from ZZFORM import R_J
+from ZZNUM import R_J
 
 DATA = (
     # Aluminum

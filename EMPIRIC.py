@@ -1,12 +1,12 @@
 """EMPIRIC.py -- empirical and molecular formulas, combustion analysis.
 
-Shell program. Needs ZZFORM, ZZUI and ZZSTO on the calculator.
+Shell program. Needs ZZELEM, ZZEMP, ZZNUM and ZZUI on the calculator.
 Type q at any prompt to return to the menu.
 """
 
-from ZZFORM import zof
+from ZZELEM import zof
 from ZZUI import out, lines, ask, ask_num, run
-from ZZSTO import empirical, combustion, molecular
+from ZZEMP import empirical, combustion, molecular
 
 
 def do_masses():

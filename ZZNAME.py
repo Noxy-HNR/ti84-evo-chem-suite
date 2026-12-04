@@ -5,8 +5,8 @@ two main-group elements form.
 Never run this file by itself. No side effects on import.
 """
 
-from ZZFORM import (parse_formula, is_metal, zof, group_z, split_ionic,
-                    ionic_formula, ionic_name)
+from ZZELEM import parse_formula, is_metal, zof, group_z
+from ZZION import split_ionic, ionic_formula, ionic_name
 
 PREFIX = ("", "mono", "di", "tri", "tetra", "penta", "hexa", "hepta",
           "octa", "nona", "deca")
