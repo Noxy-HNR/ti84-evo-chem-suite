@@ -227,6 +227,108 @@ def _parse_group(s, i, closer):
     return counts, i
 
 
+# ----------------------------------------------------------------------
+# Lowercase input (the Evo types lowercase letters): fe2(so4)3 -> Fe2(SO4)3
+# ----------------------------------------------------------------------
+
+# symbols never chosen when a common reading exists (no3 is NO3, not No)
+_RARE = ("ce pr nd pm sm eu gd tb dy ho er tm yb lu hf ac th pa np pu am "
+         "cm bk cf es fm md no lr rf db sg bh hs mt ds rg cn nh fl mc lv "
+         "ts og po os nb at fr tc")
+
+
+def _sym_cost(s, a, k, sym):
+    """Cost of reading s[k:k+2] as the 2-letter symbol `sym`; the run
+    starts at a. co, cs and sc are split (CO2, CS2, SCN) unless the
+    context says cobalt or cesium."""
+    rest = s[k + 2:]
+    if sym == "co":
+        if k == a:
+            b = a - 1
+            while b >= 0 and s[b].isdigit():
+                b -= 1
+            if b < 0 or s[b] in " +>=:[*.":
+                if (rest[:1] and rest[:1] in "(^") or rest[:2] in ("cl", "br") or rest[:3] == "so4":
+                    return 1
+                r = rest
+                while r[:1].isdigit():
+                    r = r[1:]
+                if r[:1] == "+" and r[1:2] in ("", " ", "(", ")", "+"):
+                    return 1
+        return 3
+    if sym == "cs":
+        return 3 if rest[:1].isdigit() else 1
+    if sym == "sc":
+        return 3
+    if sym in _RARE.split():
+        return 10
+    return 1
+
+
+def _segment(s, a, j):
+    """Best split of the lowercase letters s[a:j] into symbols, as
+    (text, readings) or None. readings counts the plain (non-rare)
+    ways to split, so >1 means the input was ambiguous."""
+    _load()
+    best = [None] * (j - a + 1)     # best[i] for s[a+i:j]: (cost, n, text)
+    ways = [0] * (j - a + 1)
+    best[j - a] = (0, 0, "")
+    ways[j - a] = 1
+    for i in range(j - a - 1, -1, -1):
+        k = a + i
+        for L in (2, 1):
+            if i + L > j - a or best[i + L] is None:
+                continue
+            t = s[k:k + L]
+            sym = t[0].upper() + t[1:]
+            if sym not in _SYM:
+                continue
+            c = 1 if L == 1 else _sym_cost(s, a, k, t)
+            nb = best[i + L]
+            cand = (c + nb[0], 1 + nb[1], sym + nb[2])
+            if best[i] is None or cand[:2] < best[i][:2]:
+                best[i] = cand
+            if c < 10:
+                ways[i] += ways[i + L]
+    if best[0] is None:
+        return None
+    return best[0][2], ways[0]
+
+
+def fix_case(text):
+    """Restore capitals in an all-lowercase formula, ion, equation,
+    bond list or condensed structure. Text with any capital letter is
+    returned as typed (that is how to force a reading). Returns
+    (text, ambiguous)."""
+    s = text
+    for c in s:
+        if c.isupper():
+            return s, False
+    out = ""
+    amb = False
+    i = 0
+    while i < len(s):
+        if not s[i].isalpha():
+            out += s[i]
+            i += 1
+            continue
+        j = i
+        while j < len(s) and s[j].isalpha():
+            j += 1
+        run = s[i:j]
+        if s[i - 1:i] == "(" and s[j:j + 1] == ")" and run in ("aq", "s", "l", "g"):
+            out += run
+        else:
+            r = _segment(s, i, j)
+            if r is None:
+                out += run
+            else:
+                out += r[0]
+                amb = amb or r[1] > 1
+        i = j
+    return out, amb
+
+
 def parse_formula(text):
     """Return ([[symbol, count], ...], charge) in order of appearance.
 

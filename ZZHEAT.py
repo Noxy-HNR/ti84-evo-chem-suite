@@ -11,7 +11,7 @@ give their c, and the program asks for it.
 
 from ZZNUM import (Num, exact, parse_num, add, neg, mul, div, fnum, fdp, g,
                    fmt)
-from ZZELEM import parse_formula, molar_mass
+from ZZELEM import parse_formula, molar_mass, fix_case
 
 PHASE = (
     "acetic acid|CH3CO2H|17.0|117.9|2.053|11.73|23.7",
@@ -72,7 +72,7 @@ def find(text):
     q = text.strip()
     low = q.lower()
     try:
-        want = _comp(q)
+        want = _comp(fix_case(q)[0])
     except ValueError:
         want = None
     out = []

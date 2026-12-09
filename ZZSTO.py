@@ -57,6 +57,8 @@ def amount_to_mol(text, formula):
         if unit.lower() == "mol/l":
             unit = "M"
         f, dim = unit_info(unit) if unit else (1.0, "mass")
+        if dim == "len" and unit[-1:] == "m":    # 0.100 m typed for M
+            f, dim = unit_info(unit[:-1] + "M")
         if dim == "conc":
             molar = scale(n, f)
         elif dim == "mass":

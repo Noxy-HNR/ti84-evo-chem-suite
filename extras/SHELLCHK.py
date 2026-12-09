@@ -4,11 +4,17 @@ Answers the questions the desktop tests cannot:
   1. how wide and tall the shell is
   2. whether floats are double precision
   3. whether input() works and which symbols the keypad can type
-  4. how much memory is free, and how much each support file needs
+  4. how much Python memory is free
 
 Uses only print() and input(). Nothing here is needed afterwards.
 """
 
+try:
+    import gc
+    gc.collect()
+    print("FREE AT START: " + str(gc.mem_free()))
+except Exception:
+    pass
 print("1234567890123456789012345678901234567890")
 print("^ last digit fully visible = width")
 for i in range(2, 14):
@@ -26,6 +32,8 @@ print("1/3 = " + repr(1.0 / 3.0))
 print("")
 print("== typing ==")
 want = "^#~%[]:=->()"
+print("Symbols missing on keys? Try")
+print("the  a A #  soft key menu.")
 got = input("Type ^#~%[]:=->() : ")
 print("you typed: " + got)
 for ch in want:
@@ -37,46 +45,20 @@ print("lowercase ok: " + ("yes" if "e" in got else "NO"))
 
 print("")
 print("== memory ==")
-# Loads each support file on its own (then unloads it) and reports how
-# much memory it took. Write down the numbers, or photograph the screen.
-import sys
+# Every Python file stored on the Evo uses Python memory (about a third
+# of its size), so free memory depends on what is stored.
 try:
     import gc
     gc.collect()
-    free0 = gc.mem_free()
-    print("free: " + str(free0))
+    free = gc.mem_free()
+    print("free now: " + str(free))
+    if free < 70000:
+        print("LOW. Delete old Python files")
+        print("(ZZFORM, test files ZQ..),")
+        print("keep only the calc/ set.")
+    else:
+        print("OK for the chem tools")
+        print("(each needs under 50000).")
 except Exception as e:
-    gc = None
-    free0 = 0
     print("gc not available: " + str(e))
-MODS = ("ZZNUM", "ZZELEM", "ZZUI", "ZZGASL", "ZZSTO", "ZZEQN", "ZZION",
-        "ZZQN", "ZZCHEM", "ZZATOM", "ZZBOND", "ZZRXN", "ZZTHERM",
-        "ZZHEAT", "ZZMEAS", "ZZMENU")
-worst = 0
-n = 0
-for m in MODS:
-    before = list(sys.modules.keys())
-    try:
-        __import__(m)
-        used = (free0 - gc.mem_free()) if gc else 0
-        if used > worst:
-            worst = used
-        line = m + " ok, uses " + str(used)
-    except MemoryError:
-        line = m + " OUT OF MEMORY"
-    except ImportError:
-        line = m + " not on calc"
-    except Exception as e:
-        line = m + " " + type(e).__name__
-    for k in list(sys.modules.keys()):
-        if k not in before:
-            del sys.modules[k]
-    if gc:
-        gc.collect()
-    print(line)
-    n += 1
-    if n % 8 == 0:
-        input("  ...ENTER")
-print("largest load: " + str(worst))
-print("free at start: " + str(free0))
 print("Done. Report what you saw.")

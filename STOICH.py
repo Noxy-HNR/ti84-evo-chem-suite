@@ -10,10 +10,10 @@ Amounts: 8.8   8.8 g   0.20 mol   275 mL 0.725 M
 """
 
 from ZZNUM import (parse_num, scale, fnum, fmt, fdp, g, exact, div, mul,
-                   add, Num, convert, unit_info)
+                   add, Num, convert, unit_info, unit_name)
 from ZZELEM import molar_mass
 from ZZEQN import parse_equation, check_balance, balanced
-from ZZUI import (out, lines, ask, ask_num, ask_int, ask_yes, ask_qty,
+from ZZUI import (out, lines, ask, ask_num, ask_int, ask_yes, ask_qty, ask_f,
                   run, split_num_unit)
 from ZZSTO import (amount_to_mol, limiting, ion_molarities, dilution,
                    density_solve)
@@ -21,14 +21,14 @@ from ZZGASL import ideal_gas, P_UNITS, T_UNITS, V_UNITS
 
 
 def do_balance():
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "h2 + o2 : h2o  (: is ->)")
     lf, rf, coefs, steps = balanced(eq)
     lines(steps)
 
 
 def do_check():
     out("Type coefficients as given.")
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "2h2 + o2 : 2h2o")
     left, right = parse_equation(eq)
     ok, rows = check_balance(left, right)
     lines(rows)
@@ -36,7 +36,7 @@ def do_check():
 
 
 def do_limiting():
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "h2 + o2 : h2o")
     lf, rf, coefs, steps = balanced(eq)
     lines(steps)
     out("Amounts (blank = excess):")
@@ -67,7 +67,7 @@ def do_limiting():
 
 def do_molarity():
     out("M = n/V   x = unknown")
-    f = ask("Solute formula? ")
+    f = ask_f("Solute formula? ", "nacl")
     M = ask_num("M (mol/L)? ", unknown_ok=True)
     t = ask("Solute g or mol (x)? ")
     V = ask_qty("V (mL/L)? ", V_UNITS, "mL", unknown_ok=True)
@@ -99,14 +99,15 @@ def do_molarity():
 
 def do_react():
     out("Known amount -> other species")
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "h2 + o2 : h2o")
     lf, rf, coefs, steps = balanced(eq)
     lines(steps)
     sp = lf + rf
     for i in range(len(sp)):
         out(str(i + 1) + " " + sp[i])
     a = ask_int("Known species #? ", 1, len(sp))
-    out("g, mol, or mL + M")
+    out("e.g. 5.0 g, 0.20 mol, or")
+    out("25.0 ml 0.100 m")
     n, st = amount_to_mol(ask("Amount? "), sp[a - 1])
     lines(st)
     b = ask_int("Find species #? ", 1, len(sp))
@@ -164,7 +165,8 @@ def do_convert():
             continue
         break
     n = parse_num(num)
-    to = ask("Convert to? ")
+    unit = unit_name(unit)
+    to = unit_name(ask("Convert to? "))
     v = convert(n.v, unit, to)
     f1, dim = unit_info(unit)
     if dim == "temp":

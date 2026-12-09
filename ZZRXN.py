@@ -383,7 +383,7 @@ _E = ("e", "e-", "e^-", "e^1-", "e1-")
 
 def _no_electrons(text):
     """Remove e- from a half-reaction. -> (text, e on left, e on right)."""
-    for arrow in ("->", "=", ">"):
+    for arrow in ("->", "=", ">", ":"):   # ":" is easy to type on the Evo
         if arrow in text:
             left, right = text.split(arrow, 1)
             break

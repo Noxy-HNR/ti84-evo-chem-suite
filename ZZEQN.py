@@ -68,7 +68,7 @@ def parse_equation(text):
     Coefficients that are not typed are 1. Arrows: -> or = or >.
     """
     s = text.strip()
-    for arrow in ("->", "=", ">"):
+    for arrow in ("->", "=", ">", ":"):   # ":" is easy to type on the Evo
         if arrow in s:
             left, right = s.split(arrow, 1)
             break

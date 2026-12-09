@@ -11,12 +11,11 @@ from ZZNUM import (parse_num, parse_table, div, mul, exact, times, fdp,
                    fnum, fmt, g, Num)
 from ZZELEM import molar_mass, strip_state
 from ZZEQN import parse_equation, check_balance, balanced
-from ZZUI import out, lines, ask, ask_num, ask_yes, ask_qty, run
+from ZZUI import out, lines, ask, ask_num, ask_yes, ask_qty, ask_f, run, KEEP
 from ZZTHERM import (find, reaction, gibbs_at, crossover, spontaneity,
                      k_from_dg, formation)
 from ZZHESS import solve as hess_solve
 
-LAST = {}
 
 
 def _pick(sp):
@@ -48,8 +47,8 @@ def _value(sp, row, k, name):
 
 def do_reaction():
     out("Include states, e.g.")
-    out("CH4(g)+2O2(g)->CO2(g)+2H2O(l)")
-    eq = ask("Equation? ")
+    out("ch4(g)+2o2(g):co2(g)+2h2o(l)")
+    eq = ask_f("Equation? ")
     lf, rf, coefs, steps = balanced(eq)
     lines(steps)
     rows = {}
@@ -73,11 +72,11 @@ def do_reaction():
         lines(st)
         out(name + " = " + fdp(tot.v, tot.dp) + " " + unit)
         res[name] = tot
-    LAST.clear()
-    LAST.update(res)
-    LAST["lf"] = lf
-    LAST["rf"] = rf
-    LAST["coefs"] = coefs
+    KEEP.clear()
+    KEEP.update(res)
+    KEEP["lf"] = lf
+    KEEP["rf"] = rf
+    KEEP["coefs"] = coefs
     if "dH" in res and "dS" in res:
         out(spontaneity(res["dH"], res["dS"]))
         T, st = crossover(res["dH"], res["dS"])
@@ -90,7 +89,7 @@ def do_reaction():
 
 
 def _heat(dh, lf, rf, coefs):
-    sp = ask("Which species? ")
+    sp = ask_f("Which species? ")
     names = [strip_state(f)[0] for f in lf + rf]
     key = strip_state(sp)[0]
     if key not in names:
@@ -108,9 +107,9 @@ def _heat(dh, lf, rf, coefs):
 
 
 def do_gibbs_t():
-    if "dH" in LAST and "dS" in LAST:
+    if "dH" in KEEP and "dS" in KEEP:
         out("Using last reaction:")
-        dh, ds = LAST["dH"], LAST["dS"]
+        dh, ds = KEEP["dH"], KEEP["dS"]
         out("dH " + fdp(dh.v, dh.dp) + " kJ, dS " + fdp(ds.v, ds.dp) + " J/K")
     else:
         dh = ask_num("dH (kJ)? ")
@@ -124,7 +123,7 @@ def do_gibbs_t():
 
 
 def do_lookup():
-    sp = ask("Species, e.g. CO2(g)? ")
+    sp = ask_f("Species? ", "co2(g), al3+(aq)")
     rows = find(sp)
     if not rows:
         out("Not in table")
@@ -138,7 +137,7 @@ def do_lookup():
 def do_manual():
     out("dH from your own dHf values")
     out("Equation, then each dHf.")
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "c(s) + o2(g) : co2(g)")
     lf, rf, coefs, steps = balanced(eq)
     lines(steps)
     vals = {}
@@ -155,8 +154,8 @@ def do_manual():
 
 
 def do_formation():
-    out("Formula + state: C2H5OH(l)")
-    eq, notes = formation(ask("Compound? "))
+    out("Formula + state")
+    eq, notes = formation(ask_f("Compound? ", "c2h5oh(l)"))
     out(eq)
     lines(notes)
     sp = eq.split("-> ")[1]
@@ -168,11 +167,11 @@ def do_formation():
 
 def do_hess():
     out("Target, then steps + dH")
-    out("1/2 O2 ok; blank step ends")
-    target = ask("Target? ")
+    out("1/2 o2 ok; blank step ends")
+    target = ask_f("Target? ", "c(s) + 2h2(g) : ch4(g)")
     steps = []
     while True:
-        t = ask("Step " + str(len(steps) + 1) + "? ")
+        t = ask_f("Step " + str(len(steps) + 1) + "? ")
         if not t:
             break
         dh = ask_num("  dH (kJ)? ")
@@ -183,8 +182,8 @@ def do_hess():
 
 def do_qmass():
     out("q from dH and a mass")
-    out("Equation as given, with dH")
-    eq = ask("Equation? ")
+    out("Equation as given, then dH")
+    eq = ask_f("Equation? ", "2h2 + o2 : 2h2o")
     left, right = parse_equation(eq)
     ok, rows = check_balance(left, right)
     if not ok:
@@ -194,7 +193,7 @@ def do_qmass():
     rf = [f for c, f in right]
     coefs = [c for c, f in left + right]
     names = [strip_state(f)[0] for f in lf + rf]
-    key = strip_state(ask("Species with a mass? "))[0]
+    key = strip_state(ask_f("Species with a mass? "))[0]
     if key not in names:
         raise ValueError("Not in the equation")
     i = names.index(key)

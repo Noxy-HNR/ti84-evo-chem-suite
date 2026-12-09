@@ -16,6 +16,7 @@ PAGE = 9
 _count = [0]
 JUMP = [0]      # set by ASTART: open this menu item first
 ONCE = [False]  # set by ASTART: return after that one item
+KEEP = {}       # results a program keeps between menu items
 
 
 class Back(Exception):
@@ -48,7 +49,41 @@ def ask(prompt):
     s = input(prompt).strip()
     if s in ("q", "Q"):
         raise Back()
-    return s
+    # the Evo's ^ key types **: read it as ^ (charges, x10^ powers)
+    return s.replace("**", "^")
+
+
+def chem(s):
+    """Fix the case of a typed formula/equation (the Evo types
+    lowercase): fe2(so4)3 -> Fe2(SO4)3. Shows the reading if the
+    letters could be read two ways (co2: CO2, not Co2)."""
+    from ZZELEM import fix_case
+    t, amb = fix_case(s)
+    if amb:
+        out("Read as " + t)
+    return t
+
+
+def ask_f(prompt, eg=""):
+    """Ask for a formula, ion or equation; eg is shown first."""
+    if eg:
+        out("e.g. " + eg)
+    return chem(ask(prompt))
+
+
+def ask_sym(prompt, eg=""):
+    """Element symbols, capitalised: 'na, mg' -> 'Na Mg'."""
+    if eg:
+        out("e.g. " + eg)
+    w = []
+    for t in ask(prompt).replace(",", " ").split():
+        if t == t.lower():
+            k = 0
+            while k < len(t) and not t[k].isalpha():
+                k += 1
+            t = t[:k] + t[k:k + 1].upper() + t[k + 1:]
+        w.append(t)
+    return " ".join(w)
 
 
 def pause():
@@ -120,6 +155,9 @@ def ask_qty(prompt, dim, default, unknown_ok=False, blank_ok=False):
         except ValueError as e:
             out(str(e))
             continue
+        if d != dim and dim == "conc" and unit[-1:] == "m":
+            unit = unit[:-1] + "M"
+            factor, d = unit_info(unit)
         if d != dim:
             out(unit + " is not a " + dim + " unit")
             continue
@@ -157,6 +195,27 @@ def menu(title, options):
             return int(v)
 
 
+def free_all():
+    """Unload every ZZ support file and collect garbage, so the next
+    program starts with as much memory as possible."""
+    import sys
+    import gc
+    for k in list(sys.modules.keys()):
+        if k[:2] == "ZZ":
+            del sys.modules[k]
+    gc.collect()
+
+
+def _unload_since(before):
+    """Drop modules a menu item loaded, so the next item has the memory."""
+    import sys
+    import gc
+    for k in list(sys.modules.keys()):
+        if k not in before:
+            del sys.modules[k]
+    gc.collect()
+
+
 def run(title, options, handlers):
     """Menu loop. Each handler runs until done or the user types q."""
     while True:
@@ -170,7 +229,10 @@ def run(title, options, handlers):
             JUMP[0] = 0
             c = menu(title, options)
         if c == 0:
+            free_all()
             return
+        import sys
+        before = list(sys.modules.keys())
         try:
             handlers[c - 1]()
         except Back:
@@ -187,6 +249,8 @@ def run(title, options, handlers):
             pause()
         except Back:
             pass
+        _unload_since(before)
         if ONCE[0]:
             ONCE[0] = False
+            free_all()
             return

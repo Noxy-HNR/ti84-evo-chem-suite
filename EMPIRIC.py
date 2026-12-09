@@ -5,16 +5,17 @@ Type q at any prompt to return to the menu.
 """
 
 from ZZELEM import zof
-from ZZUI import out, lines, ask, ask_num, run
+from ZZUI import out, lines, ask, ask_num, ask_f, ask_sym, run
 from ZZEMP import empirical, combustion, molecular
 
 
 def do_masses():
     out("Element then grams or %.")
+    out("e.g. c, then 40.0")
     out("Blank element to finish.")
     pairs = []
     while True:
-        sym = ask("Element? ")
+        sym = ask_sym("Element? ")
         if not sym:
             break
         if not zof(sym):
@@ -38,7 +39,7 @@ def do_combustion():
     s = ask_num("Sample g? ")
     c = ask_num("CO2 g? ")
     h = ask_num("H2O g? ")
-    other = ask("3rd element (O)? ") or "O"
+    other = ask_sym("3rd element (O)? ") or "O"
     text, st = combustion(s.v, c.v, h.v, other)
     lines(st)
     M = ask_num("Molar mass (blank)? ", blank_ok=True)
@@ -48,7 +49,7 @@ def do_combustion():
 
 
 def do_molecular():
-    text = ask("Empirical formula? ")
+    text = ask_f("Empirical formula? ", "ch2o")
     M = ask_num("Molar mass? ")
     f, st = molecular(text, M.v)
     lines(st)

@@ -8,24 +8,17 @@ Never run this file by itself.
 TOPICS = (
     ("Measurement + units", (
         ("", (
-            "MEASURE|1|Count sig figs|significant digits",
-            "MEASURE|2|Math with sig figs|add subtract multiply divide calculator",
-            "MEASURE|3|Sci notation <-> decimal|scientific power of ten exponent",
             "STOICH|7|Convert units, prefixes|si prefix nm pm mL cal joule kelvin celsius atm torr kpa mmhg",
-            "MEASURE|4|Units like g/cm3, km/h|compound simplify density speed",
             "STOICH|6|Density  d = m/V|mass volume",
-            "MEASURE|5|Dosage by body weight|mg/kg patient medicine dose lb",
         )),
     )),
     ("Atoms, ions, naming", (
         ("", (
             "QNUM|5|Protons, neutrons, e-|electrons isotope ion atom mass number",
-            "MEASURE|6|Isotope average mass|abundance atomic mass percent",
             "MOLAR|7|Name <-> formula|naming ionic covalent molecular binary prefix",
             "MOLAR|6|Formula from ions|ionic charge two elements compound predict",
             "RXN|4|Ions a compound makes|polyatomic dissolve dissolution ions",
             "EMPIRIC|3|Molecular from empirical|molecular formula",
-            "PTABLE|0|Periodic table (picture)|element symbol name group",
         )),
     )),
     ("Electrons + bonding", (
@@ -36,7 +29,6 @@ TOPICS = (
             "QNUM|5|Config + box diagram|electron configuration orbital unpaired paramagnetic",
             "QNUM|4|Config -> which element|electron configuration",
             "QNUM|8|Wavelength, freq, energy|photon light frequency spectrum nm hz",
-            "RYDBERG|0|Hydrogen lines (Rydberg)|line spectrum hydrogen emission",
         )),
         ("Trends + polarity", (
             "QNUM|6|Order EN, size, or IE|electronegativity radius ionization trend periodic",
@@ -49,7 +41,6 @@ TOPICS = (
             "SHAPE|3|Which molecule is polar|polarity dipole",
             "SIGMAPI|1|Sigma/pi + C hybrid|organic condensed hybridization",
             "BONDS|3|Bond length / strength|order energy",
-            "LEWIS|0|Draw Lewis (picture)|structure",
         )),
     )),
     ("Reactions + stoich", (

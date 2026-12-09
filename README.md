@@ -18,26 +18,44 @@ card, or print on letter paper and cut it out.
 
 ## What goes on the calculator
 
-Send every `.py` file in the top folder: **38 files**. 17 are programs
-(ASTART, 13 exam tools, and the graphical `PTABLE`, `RYDBERG` and
-`LEWIS`); the 21 named `ZZ...` are support modules that sort to the
-bottom of the list and are never run directly. If an older upload put
-`ZZFORM.py` on the calculator, delete it: it has been split up.
+**Send the files in [`calc/`](calc) and nothing else: 82 files.** First
+delete every Python file already on the calculator, including older
+uploads (`ZZFORM.py`, `ZZNUM.py` and so on).
 
-`extras/` holds files that stay off the calculator during exams:
-`SHELLCHK` (send once to probe the device, then delete), `DIAG` (a
-drawing probe), and `ORBITAL`, `HYBRID` and `VSEPR`, whose content is
-now covered by QNUM (orbital box diagrams) and SHAPE (VSEPR and
-hybridization). They still work if you want them.
+**Typing in lowercase is fine.** The Evo types lowercase letters, so
+every prompt reads `fe2(so4)3` as Fe2(SO4)3, `0.100 m` as 0.100 M and
+`25 c` as 25 C. Each chemistry prompt shows an `e.g.` line first. When
+letters could be read two ways the tool prints `Read as ...`: `co2` is
+CO2, while `co^2+`, `cocl2` and `co(no3)2` are cobalt and `cscl` is
+cesium. Type any capital letter (a A # menu) to have the input taken
+exactly as typed. `:` works as the arrow: `h2 + o2 : h2o`.
 
-| Graphical program | What it is |
-|---|---|
-| `PTABLE.py` | Graphical periodic table, cursor navigation, element detail. |
-| `RYDBERG.py` | Rydberg / photon-energy solver, worked out step by step. |
-| `LEWIS.py` | Formula-driven Lewis structure builder with worksheet steps and resonance forms. |
+Why a separate build: on the TI-84 Evo every Python file stored on the
+calculator uses Python's working memory, about a third of a byte per byte
+stored, comments included (measured: a 30 KB file cost 9.8 KB; 20 tiny
+files cost 0.6 KB). The readable source (~300 KB) left only 57 KB free;
+with nothing stored there is about 159 KB. The build in `calc/`:
 
-PTABLE loads `ZZCHEM`, RYDBERG loads `ZZRYD` and LEWIS loads `ZZLEWB`;
-each runs its own screen loop.
+- puts each menu item in its own small module, loaded only when picked
+  and unloaded afterwards;
+- packs support code by which menu items use it (no file over 5 KB, since
+  compiling a file needs about twice its size in temporary memory);
+- strips comments and docstrings and compacts spacing (180 KB in all, so
+  about 100 KB stays free);
+- leaves every function body unchanged apart from its import lines. The
+  build stops if any file's parse tree changes.
+
+Programs: `ASTART` plus the 13 exam tools. Everything named `ZY...` or
+`ZZ...` is support code and sorts to the bottom of the list.
+
+Rebuild after changing the source: `python tools/build_calc.py`.
+
+`extras/` stays on the computer: `SHELLCHK` (send once to check the
+calculator, then delete), `DIAG`, and the picture programs `LEWIS`,
+`ORBITAL`, `HYBRID` and `VSEPR`. **The TI-84 Evo has no
+`ti_draw` module**, so the picture programs cannot run on it. Their
+content is covered by the text tools: QNUM (configurations, box diagrams,
+photons) and SHAPE (Lewis structures, VSEPR).
 
 ## Exam tools (shell programs)
 
@@ -60,49 +78,21 @@ at any prompt goes back to the menu.
 | `QNUM` | Check (n, l, mₗ, mₛ), list every set for a subshell, count electrons for given quantum numbers, configuration → element, atom/ion/isotope facts (protons, electrons, neutrons from `37Cl` or `Cl-37`, valence e⁻, shells, orbital box diagram, unpaired e⁻), ordering by electronegativity, atomic size or ionization energy, bond polarity, photon λ ↔ ν ↔ E with spectrum region |
 | `SHAPE` | Lewis summary with formal charges, every alternative structure, VSEPR shape, electron geometry, hybridization and polarity. Handles odd-electron species (NO, NO₂) and expanded octets |
 | `THERMO` | ΔH°, ΔS° and ΔG° of reaction from the course table of ΔH°f, ΔG°f and S° (365 entries), spontaneity, crossover temperature, ΔG at another T, K, heat for a given mass, standard formation reactions (elements as the course table lists them, e.g. C(s, graphite), S₈, P₄), Hess's law from step equations, q from a given ΔH and a mass (or the mass for a given q) |
-| `MEASURE` | Count sig figs, a sig-fig calculator for mixed `+ − × ÷ ( )` (rule applied at each step), scientific notation ↔ decimal, compound units (g/cm³ → kg/m³, km/h → m/s), dosage by body weight (mg/kg × lb → mg → mL), isotope average mass and two-isotope abundances |
 | `GASMIX` | Gas collected over water (P_gas = P_total − P_H₂O, then moles and mass), mole fractions and partial pressures from grams, moles or particle counts in a sketch, total pressure from partial pressures |
 | `HEAT` | q = mcΔT for any variable, heat transfer between two objects (hot metal into water: solves an initial temperature, the final temperature, a mass or a c; "water rose 3 °C" can be typed as `d3`), coffee-cup ΔH, phase change q = nΔH, the course specific-heat / phase table |
 
-### Which files each program needs
+### Source layout
 
-**Naming rule:** anything starting with `ZZ` is a shared support module,
-never a program to run. The prefix also sorts them to the bottom of the
-calculator's program list, out of the way.
-
-The support code is cut into many small files on purpose. The calculator
-compiles a whole file at once when it loads it, and the first upload hit
-a MemoryError loading the old 42 KB `ZZFORM`. Now no support file is over
-18 KB, each tool loads only the pieces it uses, and ASTART unloads its own
-menus (`ZZMENU`) before it opens a tool.
-
-| Program | Also needs |
-|---|---|
-| `ASTART` | ZZMENU, plus whatever the chosen tool needs |
-| `MEASURE` | ZZNUM, ZZUI, ZZMEAS |
-| `MOLAR` | ZZNUM, ZZUI, ZZELEM, ZZION, ZZNAME |
-| `STOICH` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZSTO, ZZGASL |
-| `EMPIRIC` | ZZNUM, ZZUI, ZZELEM, ZZEMP |
-| `GAS` | ZZNUM, ZZUI, ZZELEM, ZZGASL |
-| `GASMIX` | ZZNUM, ZZUI, ZZELEM, ZZGASL, ZZSTO |
-| `RXN` | ZZNUM, ZZUI, ZZELEM, ZZION, ZZEQN, ZZRXN |
-| `QNUM` | ZZNUM, ZZUI, ZZELEM, ZZQN, ZZCHEM |
-| `SHAPE` | ZZNUM, ZZUI, ZZELEM, ZZATOM |
-| `SIGMAPI` | ZZNUM, ZZUI, ZZELEM, ZZBOND |
-| `BONDS` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZBOND |
-| `HEAT` | ZZNUM, ZZUI, ZZELEM, ZZHEAT |
-| `THERMO` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZTHERM, ZZHESS |
-| `PTABLE` / `RYDBERG` / `LEWIS` | ZZCHEM / ZZRYD / ZZLEWB |
-
-Typing a short-form charge such as `NH4+` also loads `ZZION` on the spot,
-so keep every file on the calculator.
-
-Simplest option: send every `.py` file in the top folder (38 files).
-The `tests/` and `extras/` folders stay on the computer.
+The repo keeps readable modules (`ZZNUM`, `ZZELEM`, `ZZION`, `ZZEQN`,
+`ZZSTO`, `ZZGASL`, `ZZEMP`, `ZZQN`, `ZZCHEM`, `ZZATOM`, `ZZBOND`,
+`ZZRXN`, `ZZTHERM` with its table in `ZZTDAT1`..`4`, `ZZHEAT`,
+`ZZNAME`, `ZZHESS`, `ZZUI`, `ZZMENU`). They run as-is on the desktop for
+the tests. The calculator gets the generated `calc/` copy described above.
 
 ### Typing on the calculator
 
 - **Element symbols are case-sensitive**: `Co` is cobalt, `CO` is carbon monoxide.
+- **On the Evo keypad** the `^` key types `**`; the tools read `**` as `^`, so `SO4**2-` works. For the reaction arrow you can type `:` instead of `->` (`CH4 + O2 : CO2 + H2O`). Other symbols (`#`, `=`, `>`) are in the `a A #` soft-key menu.
 - **Charges** use `^`: `SO4^2-`, `Co^2+`. Short forms like `NH4+`, `Fe3+` and `SO42-` also work for a single ion. Inside an equation, always use `^`.
 - **Equations** use `->` or `=` between the two sides: `H2SO4 + NaOH -> Na2SO4 + H2O`.
 - **Units** follow the number: `760. mmHg`, `145 mL`, `50.0 C`, `5.24 mg`, `275 mL 0.725 M`.
@@ -128,9 +118,12 @@ The `tests/` and `extras/` folders stay on the computer.
 
 ```
 python tests/test_exam.py   # 184 checks: exam questions, course tables, review topics
-python tests/test_ui.py     # drives all 14 programs (incl. ASTART) by keystroke
-python tests/test_fuzz.py   # 1280 runs typing junk at every prompt: no tracebacks
+python tests/test_ui.py     # drives all the programs (incl. ASTART) by keystroke
+python tests/test_fuzz.py   # 1296 runs typing junk at every prompt: no tracebacks
 python tests/lint_ti.py     # flags Python features TI's build lacks
+python tools/build_calc.py  # regenerate calc/
+CHEM_ROOT=calc python tests/test_ui.py     # the same sessions on the build
+CHEM_ROOT=calc python tests/test_fuzz.py
 ```
 
 `test_ui.py` runs each program exactly as the calculator would (importing
@@ -146,20 +139,19 @@ Send `extras/SHELLCHK.py` once and run it first. It needs no other files, and in
 answers what the desktop cannot:
 
 1. **Shell size.** The programs assume 32 columns and pause every 9
-   lines. If the shell is smaller, change `WIDTH` in `ZZNUM.py` and
-   `PAGE` in `ZZUI.py`. GAS's menu is 11 lines, so its title may
-   scroll off.
+   lines. Measured on the Evo: 32 columns and about 11 lines, so the
+   defaults fit. (`WIDTH` is in `ZZNUM.py`, `PAGE` in `ZZUI.py`.)
 2. **Float precision.** The rounding code is written to survive
    single-precision floats, but SHELLCHK reports which you have.
 3. **Typing.** `input()` itself, lowercase letters, and the symbols
-   `^ # ~ % [ ] : = - > ( )`. `x` works wherever `?` is asked for, and
-   `~` or `%` work wherever `#` is.
-4. **Memory.** SHELLCHK loads each support file on its own and prints
-   how much memory it used, then the largest load and the free memory
-   at the start. Send those numbers back if any tool still reports
-   out of memory. If one does, run that tool straight from the file
-   list instead of through ASTART: ASTART frees its menus first, but
-   its own small loop still stays in memory.
+   `^ # ~ % [ ] : = - > ( )`. All are typable on the Evo through the
+   `a A #` soft-key menu; the `^` key itself types `**`, which the
+   tools read as `^`.
+4. **Memory.** SHELLCHK prints the free Python memory. With only the
+   `calc/` files stored it should be about 100,000; each tool needs under
+   50,000. If it is much lower, old Python files are still stored:
+   delete them. If a tool still runs out, quit the Python app (2nd QUIT),
+   reopen it, and run the tool straight from the file list.
 
 ### About the file names
 
@@ -167,7 +159,7 @@ These are named in TI's 8-character uppercase style rather than
 `chemistry_core.py` / `periodic_table.py` / `orbitals.py` /
 `rydberg.py`. TI program names have historically been capped at eight
 characters, and every working Evo program to hand follows that
-(`PERIODIC.py`, and your own `PTABLE`/`ORBITAL`/`RYDBERG`). I could not
+(`PERIODIC.py`, and your own `ORBITAL`). I could not
 find the Evo's naming rule stated anywhere in TI's published
 documentation, so this is the conservative choice, not a verified one.
 
@@ -177,23 +169,9 @@ program. Rename the file and that line together.
 
 ## Controls
 
-**PTABLE**
-
-    LEFT/RIGHT   previous / next atomic number
-    UP/DOWN      move up or down the column
-    ENTER        element detail
-    CLEAR        exit
-
-    In detail:   ENTER opens the orbital diagram for the outermost
-                 subshell, LEFT/RIGHT step between elements,
-                 CLEAR goes back.
-
 **ORBITAL** (in `extras/`) — pick "Type notation" and enter something like `2p4`, or
 "Build with arrows" to assemble the subshell without the keyboard.
 ENTER replays the animation, CLEAR returns to the menu.
-
-**RYDBERG** — arrow keys throughout. In a worked answer, ENTER shows
-the visible-spectrum bar and UP/DOWN scrolls back through the steps.
 
 **HYBRID** (in `extras/`) — the chart maps 2–6 total regions (sigma bonds plus lone
 pairs) to hybridization and electron-domain geometry. UP/DOWN highlights
@@ -303,7 +281,7 @@ Two things are deliberately defensive:
   mixing a shell prompt into a drawn screen is untested. `ORBITAL`
   offers typed entry because that is the natural way to enter `2p4`,
   but if the prompt is unavailable it falls through to the arrow
-  picker. `RYDBERG` never calls `input()` at all.
+  picker.
 
 The TI-84 Plus CE keypad map on education.ti.com does **not** apply to
 the Evo — it gives `enter` as 13 and `clear` as 9, against the Evo's

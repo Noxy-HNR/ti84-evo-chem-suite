@@ -10,7 +10,7 @@ Add (s) to force a solid reactant: FeSO3(s)
 from ZZELEM import charge_text
 from ZZION import split_ionic
 from ZZEQN import parse_equation, balanced
-from ZZUI import out, lines, ask, run
+from ZZUI import out, lines, ask, ask_f, run
 from ZZRXN import (predict, equations, precipitates, solubility,
                      ACTIVITY, acid_info, state_of, redox, classify)
 
@@ -27,8 +27,8 @@ def _show(eq):
 
 
 def do_predict():
-    a = ask("Reactant 1? ")
-    b = ask("Reactant 2? ")
+    a = ask_f("Reactant 1? ", "zn, then hcl")
+    b = ask_f("Reactant 2? ")
     p = predict(a, b)
     lines(p["notes"])
     if p["kind"] == "none":
@@ -44,7 +44,7 @@ def do_predict():
 
 def do_given():
     out("Products you already know:")
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "agno3 + nacl : agcl + nano3")
     left, right = parse_equation(eq)
     r = equations([f for c, f in left], [f for c, f in right])
     _show(r)
@@ -52,9 +52,10 @@ def do_given():
 
 def do_mix():
     out("Solutions mixed; blank ends")
+    out("e.g. agno3, then nacl")
     fs = []
     while True:
-        f = ask("Solution " + str(len(fs) + 1) + "? ")
+        f = ask_f("Solution " + str(len(fs) + 1) + "? ")
         if not f:
             break
         fs.append(f)
@@ -79,7 +80,7 @@ def dissolution(f):
 
 
 def do_soluble():
-    f = ask("Compound? ")
+    f = ask_f("Compound? ", "pbcl2, nh4no3")
     sp = split_ionic(f)
     if not sp:
         out("Not recognised as ionic.")
@@ -101,7 +102,7 @@ def do_activity():
 
 
 def do_acid():
-    f = ask("Acid formula? ")
+    f = ask_f("Acid formula? ", "h2so4, hc2h3o2")
     info = acid_info(f)
     if not info:
         out("Not an H+ acid formula.")
@@ -113,8 +114,8 @@ def do_acid():
 
 def do_redox():
     out("Equation or half-reaction")
-    out("e.g. Zn + CuSO4 -> ZnSO4 + Cu")
-    r = redox(ask("Equation? "))
+    out("e.g. zn + cuso4 : znso4 + cu")
+    r = redox(ask_f("Equation? "))
     lines(r["rows"])
     if r["note"]:
         out(r["note"])
@@ -132,7 +133,7 @@ def do_redox():
 
 def do_type():
     out("Add states if known: (s)(aq)")
-    for kind, why in classify(ask("Equation? ")):
+    for kind, why in classify(ask_f("Equation? ", "2h2 + o2 : 2h2o")):
         out(kind.upper())
         if why:
             out("  " + why)

@@ -8,13 +8,13 @@ Condensed structures: HC#CCH2CH2C#CH, CH3CH2C#N, CH3C(=O)OH,
 Rings are not drawn this way: use the formula + rings option.
 """
 
-from ZZUI import out, lines, ask, ask_int, run
+from ZZUI import out, lines, ask, ask_int, ask_f, run
 from ZZBOND import analyze_condensed, sigma_pi_formula
 
 
 def do_condensed():
-    out("e.g. CH3CH2C#N, CH3C(=O)OH")
-    s = ask("Structure? ")
+    out("e.g. ch3ch2c#n, ch3c(=o)oh")
+    s = ask_f("Structure? ")
     res, st = analyze_condensed(s)
     lines(st)
     if res["warn"]:
@@ -25,7 +25,7 @@ def do_condensed():
 def do_formula():
     out("Formula + ring count.")
     out("Benzene ring counts as 1.")
-    f = ask("Formula? ")
+    f = ask_f("Formula? ", "c6h6")
     r = ask_int("Rings? ", 0, 20)
     res, st = sigma_pi_formula(f, r)
     lines(st)

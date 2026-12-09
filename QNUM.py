@@ -7,11 +7,14 @@ calculator. Type q at any prompt to return to the menu.
 
 from ZZNUM import parse_num, unit_info, fmt, NA, H_PLANCK, C_LIGHT
 from ZZELEM import zof, sym_of, en_of
-from ZZUI import out, lines, ask, ask_int, split_num_unit, run
+from ZZUI import out, lines, ask, ask_int, ask_sym, split_num_unit, run
 from ZZQN import (check_qn, parse_subshell, sets_for,
                       count_electrons, config_element, en_order,
                       bond_type, LETTERS)
-import ZZCHEM as CC
+from ZZCHEM import (block_of, box_row_text, config_string,
+                    electron_configuration, group_label, group_of,
+                    hund_fill, ion_configuration, is_exception, name,
+                    period_of, unpaired, valence_electrons)
 
 
 def _ms(text):
@@ -55,10 +58,10 @@ def do_count():
 
 
 def do_config():
-    out("e.g. [Xe]6s2 4f14 5d4")
-    sym, z, st = config_element(ask("Config? "), CC.electron_configuration)
+    out("e.g. [xe]6s2 4f14 5d4")
+    sym, z, st = config_element(ask("Config? "), electron_configuration)
     lines(st)
-    out(sym + " = " + CC.name(z))
+    out(sym + " = " + name(z))
 
 
 def _mass_no(t):
@@ -82,17 +85,17 @@ def _boxes(shells):
     unp = 0
     for n, l, c in shells:
         if n == top or c < 2 * (2 * l + 1):
-            b = CC.hund_fill(l, c)
-            unp += CC.unpaired(b)
-            rows.append(str(n) + LETTERS[l] + " " + CC.box_row_text(b))
+            b = hund_fill(l, c)
+            unp += unpaired(b)
+            rows.append(str(n) + LETTERS[l] + " " + box_row_text(b))
     rows.append("unpaired e-: " + str(unp) +
                 (" (para)" if unp else " (dia)"))
     return rows
 
 
 def do_atom():
-    out("Te, Fe3+, 37Cl, Cl-37, 2H")
-    t = ask("Atom? ").replace(" ", "")
+    out("e.g. te, fe3+, 37cl, cl-37, 2h")
+    t = ask_sym("Atom? ").replace(" ", "")
     if not t:
         out("Type a symbol, e.g. Te")
         return
@@ -107,19 +110,19 @@ def do_atom():
     if not z:
         out("Unknown element")
         return
-    out(CC.name(z) + " Z=" + str(z))
+    out(name(z) + " Z=" + str(z))
     out("protons " + str(z) + ", electrons " + str(z - q))
     if A is not None:
         if A < z:
             out("Mass number < Z ?")
         else:
             out("neutrons = " + str(A) + " - " + str(z) + " = " + str(A - z))
-    out("valence e- " + str(CC.valence_electrons(z)) + " (neutral)")
-    out("shells (period) " + str(CC.period_of(z)))
-    out("group " + CC.group_label(z) + ", " + CC.block_of(z) + "-block")
-    shells = CC.ion_configuration(z, q) if q else CC.electron_configuration(z)
-    out(CC.config_string(shells))
-    if CC.is_exception(z) and not q:
+    out("valence e- " + str(valence_electrons(z)) + " (neutral)")
+    out("shells (period) " + str(period_of(z)))
+    out("group " + group_label(z) + ", " + block_of(z) + "-block")
+    shells = ion_configuration(z, q) if q else electron_configuration(z)
+    out(config_string(shells))
+    if is_exception(z) and not q:
         out("! breaks Aufbau")
     if shells:
         lines(_boxes(shells))
@@ -129,8 +132,8 @@ def _pos(sym):
     z = zof(sym)
     if not z:
         raise ValueError("Unknown element " + sym)
-    gr = CC.group_of(z) or 3
-    return CC.period_of(z), gr
+    gr = group_of(z) or 3
+    return period_of(z), gr
 
 
 # real first-IE exceptions to the across-a-period trend
@@ -163,8 +166,7 @@ def do_en():
     out("2 atomic radius (size)")
     out("3 ionization energy")
     k = ask("Trend? ")
-    out("Symbols with spaces:")
-    syms = ask("Elements? ").replace(",", " ").split()
+    syms = ask_sym("Elements? ", "na mg cl").split()
     if not syms:
         raise ValueError("Type element symbols")
     if k == "2":
@@ -198,8 +200,8 @@ def _region(nm):
 
 
 def do_photon():
-    out("One of: 486 nm, 6.2e14 Hz,")
-    out("4.1e-19 J, 246 kJ/mol")
+    out("One of: 486 nm, 6.2e14 hz,")
+    out("4.1e-19 j, 246 kj/mol")
     num, unit = split_num_unit(ask("Value + unit? "))
     n = parse_num(num)
     if n.v <= 0:
@@ -234,8 +236,8 @@ def do_photon():
 
 
 def do_polar():
-    a = ask("Atom 1? ")
-    b = ask("Atom 2? ")
+    a = ask_sym("Atom 1? ", "c, then o")
+    b = ask_sym("Atom 2? ")
     d, kind = bond_type(a, b)
     out("dEN = " + ("%.2f" % d))
     out(kind)

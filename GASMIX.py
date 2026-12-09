@@ -9,7 +9,7 @@ Type q at any prompt to return to the menu.
 
 from ZZNUM import Num, add, neg, div, mul, exact, fnum, fmt, g, parse_num
 from ZZELEM import molar_mass
-from ZZUI import out, lines, ask, ask_qty, split_num_unit, run
+from ZZUI import out, lines, ask, ask_qty, ask_f, split_num_unit, run
 from ZZGASL import ideal_gas
 from ZZSTO import amount_to_mol
 
@@ -27,7 +27,7 @@ def do_water():
     Pw, u2 = ask_qty("P H2O? ", "pres", "atm")
     V, vu = ask_qty("V (L or mL)? ", "vol", "L")
     T, tu = ask_qty("T (K, or 25 C)? ", "temp", "K")
-    f = ask("Formula (blank skip)? ")
+    f = ask_f("Formula (blank skip)? ", "h2")
     Pg = add(Pt, neg(Pw))
     if Pg.v <= 0:
         raise ValueError("P H2O must be < P total")
@@ -45,12 +45,13 @@ def do_water():
 def _amounts():
     """Gases with amounts: '2.0 g' (formula needed), '0.5 mol' or a
     bare count of particles from a sketch."""
-    out("Name/formula, then amount:")
-    out("g, mol, or particle count")
+    out("Formula, then amount:")
+    out("e.g. n2, then 2.0 g, 0.5 mol")
+    out("or a particle count: 6")
     out("blank name ends")
     rows = []
     while True:
-        name = ask("Gas " + str(len(rows) + 1) + "? ")
+        name = ask_f("Gas " + str(len(rows) + 1) + "? ")
         if not name:
             break
         t = ask("  amount? ")

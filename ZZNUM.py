@@ -354,6 +354,28 @@ def unit_info(text):
     return f ** 2, "area"
 
 
+def unit_name(text):
+    """A typed unit as it is written: kpa -> kPa, ml -> mL, c -> C."""
+    u = text.strip()
+    core, power = _split_power(u)
+    tail = u[len(core):]
+    if _unit_exact(core) is not None:
+        if core[-1:] == "l" and core[-3:] != "mol":
+            return core[:-1] + "L" + tail
+        return u
+    low = core.lower()
+    for sym, dim, f, pre in UNITS:
+        if low == sym.lower():
+            return sym + tail
+    best = None
+    for sym, dim, f, pre in UNITS:
+        if pre and len(low) > len(sym) and low[-len(sym):] == sym.lower():
+            for p, pf in PREFIXES:
+                if low[:-len(sym)] == p.lower() and (best is None or pf < best[0]):
+                    best = (pf, p + sym)
+    return best[1] + tail if best else u
+
+
 def base_unit(dim):
     for d, u in DIM_NAMES:
         if d == dim:

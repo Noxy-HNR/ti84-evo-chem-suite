@@ -8,7 +8,7 @@ Type q at any prompt to return to the menu.
 
 from ZZNUM import Num, exact, parse_num, add, fnum, fdp, g, unit_info
 from ZZELEM import molar_mass
-from ZZUI import (out, lines, ask, ask_num, ask_qty, split_num_unit, run)
+from ZZUI import (out, lines, ask, ask_num, ask_qty, ask_f, split_num_unit, run)
 from ZZHEAT import (find, solve_q, transfer, transfer_dt, coffee_cup,
                     phase_change)
 
@@ -41,7 +41,7 @@ def _c_for(prompt):
             if k.isdigit() and 1 <= int(k) <= len(rows):
                 return t, rows[int(k) - 1]["c"]
             continue
-        out(t + " not on sheet; type its c")
+        out("Not on sheet; type its c")
         cv = ask_num("c (J/g C)? ", unknown_ok=True)
         return t, (None if cv == "?" else cv)
 
@@ -134,7 +134,7 @@ def do_coffee():
     t = ask("mol, or g + formula? ")
     num, unit = split_num_unit(t)
     if unit and unit != "mol":
-        f = ask("Formula? ")
+        f = ask_f("Formula? ", "nh4no3")
         mm, unused = molar_mass(f)
         mol = Num(parse_num(num).v / mm, parse_num(num).sf)
         out(num + " g / " + g(mm, 6) + " = " + g(mol.v, 4) + " mol")
