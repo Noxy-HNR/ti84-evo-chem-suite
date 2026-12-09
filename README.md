@@ -18,26 +18,36 @@ card, or print on letter paper and cut it out.
 
 ## What goes on the calculator
 
-Send every `.py` file in the top folder: **38 files**. 17 are programs
-(ASTART, 13 exam tools, and the graphical `PTABLE`, `RYDBERG` and
-`LEWIS`); the 21 named `ZZ...` are support modules that sort to the
-bottom of the list and are never run directly. If an older upload put
-`ZZFORM.py` on the calculator, delete it: it has been split up.
+**Send the files in [`calc/`](calc) and nothing else: 88 files.** First
+delete every Python file already on the calculator, including older
+uploads (`ZZFORM.py`, `ZZNUM.py` and so on).
 
-`extras/` holds files that stay off the calculator during exams:
-`SHELLCHK` (send once to probe the device, then delete), `DIAG` (a
-drawing probe), and `ORBITAL`, `HYBRID` and `VSEPR`, whose content is
-now covered by QNUM (orbital box diagrams) and SHAPE (VSEPR and
-hybridization). They still work if you want them.
+Why a separate build: on the TI-84 Evo every Python file stored on the
+calculator uses Python's working memory, about a third of a byte per byte
+stored, comments included (measured: a 30 KB file cost 9.8 KB; 20 tiny
+files cost 0.6 KB). The readable source (~300 KB) left only 57 KB free;
+with nothing stored there is about 159 KB. The build in `calc/`:
 
-| Graphical program | What it is |
-|---|---|
-| `PTABLE.py` | Graphical periodic table, cursor navigation, element detail. |
-| `RYDBERG.py` | Rydberg / photon-energy solver, worked out step by step. |
-| `LEWIS.py` | Formula-driven Lewis structure builder with worksheet steps and resonance forms. |
+- puts each menu item in its own small module, loaded only when picked
+  and unloaded afterwards;
+- packs support code by which menu items use it (no file over 5 KB, since
+  compiling a file needs about twice its size in temporary memory);
+- strips comments and docstrings and compacts spacing (180 KB in all, so
+  about 100 KB stays free);
+- leaves every function body unchanged apart from its import lines. The
+  build stops if any file's parse tree changes.
 
-PTABLE loads `ZZCHEM`, RYDBERG loads `ZZRYD` and LEWIS loads `ZZLEWB`;
-each runs its own screen loop.
+Programs: `ASTART` plus the 13 exam tools. Everything named `ZY...` or
+`ZZ...` is support code and sorts to the bottom of the list.
+
+Rebuild after changing the source: `python tools/build_calc.py`.
+
+`extras/` stays on the computer: `SHELLCHK` (send once to check the
+calculator, then delete), `DIAG`, and the picture programs `PTABLE`,
+`RYDBERG`, `LEWIS`, `ORBITAL`, `HYBRID` and `VSEPR`. **The TI-84 Evo has no
+`ti_draw` module**, so the picture programs cannot run on it. Their
+content is covered by the text tools: QNUM (configurations, box diagrams,
+photons, hydrogen lines) and SHAPE (Lewis structures, VSEPR).
 
 ## Exam tools (shell programs)
 
@@ -64,41 +74,13 @@ at any prompt goes back to the menu.
 | `GASMIX` | Gas collected over water (P_gas = P_total − P_H₂O, then moles and mass), mole fractions and partial pressures from grams, moles or particle counts in a sketch, total pressure from partial pressures |
 | `HEAT` | q = mcΔT for any variable, heat transfer between two objects (hot metal into water: solves an initial temperature, the final temperature, a mass or a c; "water rose 3 °C" can be typed as `d3`), coffee-cup ΔH, phase change q = nΔH, the course specific-heat / phase table |
 
-### Which files each program needs
+### Source layout
 
-**Naming rule:** anything starting with `ZZ` is a shared support module,
-never a program to run. The prefix also sorts them to the bottom of the
-calculator's program list, out of the way.
-
-The support code is cut into many small files on purpose. The calculator
-compiles a whole file at once when it loads it, and the first upload hit
-a MemoryError loading the old 42 KB `ZZFORM`. Now no support file is over
-18 KB, each tool loads only the pieces it uses, and ASTART unloads its own
-menus (`ZZMENU`) before it opens a tool.
-
-| Program | Also needs |
-|---|---|
-| `ASTART` | ZZMENU, plus whatever the chosen tool needs |
-| `MEASURE` | ZZNUM, ZZUI, ZZMEAS |
-| `MOLAR` | ZZNUM, ZZUI, ZZELEM, ZZION, ZZNAME |
-| `STOICH` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZSTO, ZZGASL |
-| `EMPIRIC` | ZZNUM, ZZUI, ZZELEM, ZZEMP |
-| `GAS` | ZZNUM, ZZUI, ZZELEM, ZZGASL |
-| `GASMIX` | ZZNUM, ZZUI, ZZELEM, ZZGASL, ZZSTO |
-| `RXN` | ZZNUM, ZZUI, ZZELEM, ZZION, ZZEQN, ZZRXN |
-| `QNUM` | ZZNUM, ZZUI, ZZELEM, ZZQN, ZZCHEM |
-| `SHAPE` | ZZNUM, ZZUI, ZZELEM, ZZATOM |
-| `SIGMAPI` | ZZNUM, ZZUI, ZZELEM, ZZBOND |
-| `BONDS` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZBOND |
-| `HEAT` | ZZNUM, ZZUI, ZZELEM, ZZHEAT |
-| `THERMO` | ZZNUM, ZZUI, ZZELEM, ZZEQN, ZZTHERM, ZZHESS |
-| `PTABLE` / `RYDBERG` / `LEWIS` | ZZCHEM / ZZRYD / ZZLEWB |
-
-Typing a short-form charge such as `NH4+` also loads `ZZION` on the spot,
-so keep every file on the calculator.
-
-Simplest option: send every `.py` file in the top folder (38 files).
-The `tests/` and `extras/` folders stay on the computer.
+The repo keeps readable modules (`ZZNUM`, `ZZELEM`, `ZZION`, `ZZEQN`,
+`ZZSTO`, `ZZGASL`, `ZZEMP`, `ZZQN`, `ZZCHEM`, `ZZRYD`, `ZZATOM`, `ZZBOND`,
+`ZZRXN`, `ZZTHERM` with its table in `ZZTDAT1`..`4`, `ZZHEAT`, `ZZMEAS`,
+`ZZNAME`, `ZZHESS`, `ZZUI`, `ZZMENU`). They run as-is on the desktop for
+the tests. The calculator gets the generated `calc/` copy described above.
 
 ### Typing on the calculator
 
@@ -129,9 +111,12 @@ The `tests/` and `extras/` folders stay on the computer.
 
 ```
 python tests/test_exam.py   # 184 checks: exam questions, course tables, review topics
-python tests/test_ui.py     # drives all 14 programs (incl. ASTART) by keystroke
-python tests/test_fuzz.py   # 1280 runs typing junk at every prompt: no tracebacks
+python tests/test_ui.py     # drives all the programs (incl. ASTART) by keystroke
+python tests/test_fuzz.py   # 1296 runs typing junk at every prompt: no tracebacks
 python tests/lint_ti.py     # flags Python features TI's build lacks
+python tools/build_calc.py  # regenerate calc/
+CHEM_ROOT=calc python tests/test_ui.py     # the same sessions on the build
+CHEM_ROOT=calc python tests/test_fuzz.py
 ```
 
 `test_ui.py` runs each program exactly as the calculator would (importing
@@ -147,24 +132,19 @@ Send `extras/SHELLCHK.py` once and run it first. It needs no other files, and in
 answers what the desktop cannot:
 
 1. **Shell size.** The programs assume 32 columns and pause every 9
-   lines. If the shell is smaller, change `WIDTH` in `ZZNUM.py` and
-   `PAGE` in `ZZUI.py`. GAS's menu is 11 lines, so its title may
-   scroll off.
+   lines. Measured on the Evo: 32 columns and about 11 lines, so the
+   defaults fit. (`WIDTH` is in `ZZNUM.py`, `PAGE` in `ZZUI.py`.)
 2. **Float precision.** The rounding code is written to survive
    single-precision floats, but SHELLCHK reports which you have.
 3. **Typing.** `input()` itself, lowercase letters, and the symbols
-   `^ # ~ % [ ] : = - > ( )`. `x` works wherever `?` is asked for, and
-   `~` or `%` work wherever `#` is.
-4. **Memory.** The Evo's Python memory is about 190 KB when the app is
-   freshly opened. Programs run earlier in the same session can keep
-   memory in use, so if tools report out of memory, quit the Python app
-   (2nd QUIT), reopen it and try again. Each tool now unloads its support
-   files when you exit it. SHELLCHK loads each support file on its own and prints
-   how much memory it used, then the largest load and the free memory
-   at the start. Send those numbers back if any tool still reports
-   out of memory. If one does, run that tool straight from the file
-   list instead of through ASTART: ASTART frees its menus first, but
-   its own small loop still stays in memory.
+   `^ # ~ % [ ] : = - > ( )`. All are typable on the Evo through the
+   `a A #` soft-key menu; the `^` key itself types `**`, which the
+   tools read as `^`.
+4. **Memory.** SHELLCHK prints the free Python memory. With only the
+   `calc/` files stored it should be about 100,000; each tool needs under
+   50,000. If it is much lower, old Python files are still stored:
+   delete them. If a tool still runs out, quit the Python app (2nd QUIT),
+   reopen it, and run the tool straight from the file list.
 
 ### About the file names
 

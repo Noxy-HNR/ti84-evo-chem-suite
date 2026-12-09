@@ -12,8 +12,9 @@ the repo loads far more than that, so this build rewrites it:
   * comments, docstrings and blank lines are stripped.
 
 Logic is untouched: each function body is copied verbatim apart from the
-import lines added at its top. The graphical programs (PTABLE, RYDBERG,
-LEWIS) and their modules, ASTART and ZZMENU are copied stripped.
+import lines added at its top. ASTART, ZZMENU and the thermo table parts
+(ZZTDAT1..4) are copied stripped. The picture programs are not built:
+the Evo has no ti_draw module.
 
 Run:  python tools/build_calc.py            (writes calc/)
 """
@@ -45,6 +46,63 @@ BUILTINS = set(dir(builtins)) | {"__name__"}
 # ----------------------------------------------------------------------
 # stripping
 # ----------------------------------------------------------------------
+
+def compact(src):
+    """Re-emit code with one space per indent level and only the spaces
+    tokens need. Every stored byte costs Python memory on the Evo (about
+    a third of a byte each), so this matters. The parse tree must come
+    out identical, or the build stops."""
+    toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
+    out = []
+    depth = 0
+    paren = 0
+    line = []
+    prev = None
+    word = (tokenize.NAME, tokenize.NUMBER, tokenize.STRING)
+
+    def flush():
+        if line:
+            out.append("".join(line))
+        del line[:]
+
+    for t in toks:
+        tt = t.type
+        if tt == tokenize.INDENT:
+            depth += 1
+            continue
+        if tt == tokenize.DEDENT:
+            depth -= 1
+            continue
+        if tt in (tokenize.NEWLINE, tokenize.NL):
+            if paren == 0:
+                flush()
+                prev = None
+            continue
+        if tt in (tokenize.COMMENT, tokenize.ENDMARKER):
+            continue
+        if not line:
+            line.append(" " * depth)
+        elif prev is not None:
+            # a space only where two words would otherwise merge
+            if prev.type in word and tt in word:
+                line.append(" ")
+            elif prev.type == tokenize.NUMBER and t.string[:1] == ".":
+                line.append(" ")
+            elif prev.type == tokenize.OP and prev.string == "." and tt == tokenize.NUMBER:
+                line.append(" ")
+        line.append(t.string)
+        if tt == tokenize.OP:
+            if t.string in "([{":
+                paren += 1
+            elif t.string in ")]}":
+                paren -= 1
+        prev = t
+    flush()
+    res = "\n".join(out) + "\n"
+    if ast.dump(ast.parse(res)) != ast.dump(ast.parse(src)):
+        raise SystemExit("compact changed the code")
+    return res
+
 
 def strip(src):
     """Drop comments, docstrings and blank lines; code text unchanged."""
@@ -495,7 +553,7 @@ class Build:
             files[c] = open(os.path.join(ROOT, c + ".py"), encoding="utf-8").read()
         sizes = {}
         for name, text in files.items():
-            text = strip(text)
+            text = compact(strip(text))
             path = os.path.join(OUT, name + ".py")
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
