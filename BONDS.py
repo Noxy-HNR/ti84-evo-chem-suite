@@ -11,7 +11,7 @@ from ZZNUM import (parse_table, parse_num, div, mul, exact, times, fnum,
                    fdp, g, Num)
 from ZZELEM import molar_mass
 from ZZEQN import balanced
-from ZZUI import out, lines, ask, ask_num, ask_yes, run
+from ZZUI import out, lines, ask, ask_num, ask_yes, ask_f, ask_sym, run
 from ZZBOND import (molecule_bonds, parse_bond_list, needed_bonds,
                       bond_enthalpy, bond_default, bond_key, rank_bonds,
                       born_haber_terms, born_haber_solve)
@@ -22,13 +22,13 @@ def _bonds_for(f):
     if bl is not None:
         return bl
     out(f + " not in library.")
-    out("Type bonds, e.g. C-H:3 C=O")
-    return parse_bond_list(ask("Bonds? "))
+    out("Type bonds, e.g. c-h:3 c=o")
+    return parse_bond_list(ask_f("Bonds? "))
 
 
 def do_enthalpy():
     out("Gas-phase equation:")
-    eq = ask("Equation? ")
+    eq = ask_f("Equation? ", "ch4+2o2 : co2+2h2o")
     lf, rf, coefs, steps = balanced(eq)
     lines(steps)
     nl = len(lf)
@@ -64,7 +64,7 @@ def do_enthalpy():
         per = times(dh, 1.0 / coefs[i])
         out(" " + f + ": " + fdp(per.v, per.dp) + " kJ")
     if ask_yes("Heat for a mass?"):
-        f = ask("Which species? ")
+        f = ask_f("Which species? ")
         i = (lf + rf).index(f)
         m = ask_num("grams? ")
         mm, unused = molar_mass(f)
@@ -79,9 +79,9 @@ def do_enthalpy():
 
 def do_born():
     out("Ionic solid MaXb.")
-    metal = ask("Metal symbol? ")
+    metal = ask_sym("Metal symbol? ", "na, then cl")
     mq = int(ask("Cation charge (1-3)? ") or "1")
-    nonm = ask("Nonmetal symbol? ")
+    nonm = ask_sym("Nonmetal symbol? ")
     nq = int(ask("Anion charge (1-3)? ") or "1")
     diatomic = nonm in ("F", "Cl", "Br", "I", "O", "N", "H")
     formula, a, b, terms = born_haber_terms(metal, mq, nonm, nq, diatomic)
@@ -102,15 +102,15 @@ def do_born():
 
 
 def do_rank():
-    out("e.g. C#O C=O C-O")
-    keys = ask("Bonds? ").replace(",", " ").split()
+    out("e.g. c#o c=o c-o")
+    keys = ask_f("Bonds? ").replace(",", " ").split()
     rows, notes = rank_bonds(keys)
     lines(rows)
     lines(notes)
 
 
 def do_lookup():
-    k = bond_key(ask("Bond? "))
+    k = bond_key(ask_f("Bond? ", "c=o, c-h, n#n"))
     d = bond_default(k)
     out(k + ": " + (str(int(d)) + " kJ/mol" if d else "not in table"))
     out("(course table; a question")

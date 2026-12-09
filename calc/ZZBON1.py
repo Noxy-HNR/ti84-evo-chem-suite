@@ -17,7 +17,7 @@ def parse_bond_list(text):
    out.append([key,n])
  return out
 def molecule_bonds(formula):
- from ZZELE2 import counts_of
+ from ZZELE3 import counts_of
  f=formula.strip()
  for row in MOLECULES:
   k,b=row.split("|")

@@ -1,7 +1,7 @@
 def main_group_charge(sym):
  from ZZELE1 import zof
- from ZZELE2 import group_z
- from ZZELE3 import is_metal
+ from ZZELE3 import group_z
+ from ZZELE4 import is_metal
  z=zof(sym)
  if not z:
   raise ValueError("Unknown element "+sym)
@@ -40,15 +40,15 @@ def _join(prefix,word):
   return prefix[:-1]+word
  return prefix+word
 def is_ionic(formula):
- from ZZELE2 import parse_formula
- from ZZELE3 import is_metal
+ from ZZELE3 import parse_formula
+ from ZZELE4 import is_metal
  counts,ch=parse_formula(formula)
  for sym,n in counts:
   if is_metal(sym):
    return True
  return "NH4" in formula
 def covalent_name(formula):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  counts,ch=parse_formula(formula)
  if ch or len(counts)!=2:
   return None

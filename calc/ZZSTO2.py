@@ -1,5 +1,5 @@
 def limiting(lf,rf,coefs,amounts,product,actual=None):
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import Num,exact,fnum,g
  from ZZNUM2 import div,mul
  from ZZNUM3 import scale
@@ -47,7 +47,7 @@ def limiting(lf,rf,coefs,amounts,product,actual=None):
 def ion_molarities(m,formula):
  from ZZNUM1 import fnum
  from ZZNUM3 import scale
- from ZZELE3 import charge_text
+ from ZZELE4 import charge_text
  from ZZION3 import split_ionic
  sp=split_ionic(formula)
  if not sp:
@@ -90,7 +90,7 @@ def density_solve(d,m,v):
  r=div(m,d)
  return r,["V = m/d = "+fnum(r)]
 def molarity(mass_g,formula,vol_l):
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import exact,fnum,g
  from ZZNUM2 import div
  mm,unused=molar_mass(formula)

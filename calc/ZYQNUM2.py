@@ -21,13 +21,12 @@ def trend(syms,kind):
  return rows
 def do_en():
  from ZZQN2 import en_order
- from ZZUI import ask,lines,out
+ from ZZUI import ask,ask_sym,lines,out
  out("1 electronegativity")
  out("2 atomic radius (size)")
  out("3 ionization energy")
  k=ask("Trend? ")
- out("Symbols with spaces:")
- syms=ask("Elements? ").replace(","," ").split()
+ syms=ask_sym("Elements? ","na mg cl").split()
  if not syms:
   raise ValueError("Type element symbols")
  if k=="2":
@@ -41,9 +40,9 @@ def do_en():
   lines(rows)
 def do_polar():
  from ZZQN2 import bond_type
- from ZZUI import ask,out
- a=ask("Atom 1? ")
- b=ask("Atom 2? ")
+ from ZZUI import ask_sym,out
+ a=ask_sym("Atom 1? ","c, then o")
+ b=ask_sym("Atom 2? ")
  d,kind=bond_type(a,b)
  out("dEN = "+("%.2f"%d))
  out(kind)
@@ -68,8 +67,8 @@ def do_photon():
  from ZZNUM1 import fmt,parse_num
  from ZZNUM3 import unit_info
  from ZZUI import ask,out,split_num_unit
- out("One of: 486 nm, 6.2e14 Hz,")
- out("4.1e-19 J, 246 kJ/mol")
+ out("One of: 486 nm, 6.2e14 hz,")
+ out("4.1e-19 j, 246 kj/mol")
  num,unit=split_num_unit(ask("Value + unit? "))
  n=parse_num(num)
  if n.v<=0:

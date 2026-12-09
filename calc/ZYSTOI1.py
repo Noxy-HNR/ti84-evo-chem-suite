@@ -3,16 +3,16 @@ T_UNITS='temp'
 V_UNITS='vol'
 def do_balance():
  from ZZEQN3 import balanced
- from ZZUI import ask,lines
- eq=ask("Equation? ")
+ from ZZUI import ask_f,lines
+ eq=ask_f("Equation? ","h2 + o2 : h2o  (: is ->)")
  lf,rf,coefs,steps=balanced(eq)
  lines(steps)
 def do_check():
  from ZZEQN1 import parse_equation
  from ZZEQN2 import check_balance
- from ZZUI import ask,lines,out
+ from ZZUI import ask_f,lines,out
  out("Type coefficients as given.")
- eq=ask("Equation? ")
+ eq=ask_f("Equation? ","2h2 + o2 : 2h2o")
  left,right=parse_equation(eq)
  ok,rows=check_balance(left,right)
  lines(rows)
@@ -23,8 +23,8 @@ def do_limiting():
  from ZZNUM1 import fnum
  from ZZSTO1 import amount_to_mol
  from ZZSTO2 import limiting
- from ZZUI import ask,ask_int,ask_num,ask_qty,ask_yes,lines,out
- eq=ask("Equation? ")
+ from ZZUI import ask,ask_f,ask_int,ask_num,ask_qty,ask_yes,lines,out
+ eq=ask_f("Equation? ","h2 + o2 : h2o")
  lf,rf,coefs,steps=balanced(eq)
  lines(steps)
  out("Amounts (blank = excess):")
@@ -52,14 +52,14 @@ def do_limiting():
   V,st=ideal_gas(P,None,res["mol"],T)
   lines(st)
 def do_molarity():
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import exact,fmt,fnum,g
  from ZZNUM2 import div,mul
  from ZZSTO1 import amount_to_mol
  from ZZSTO2 import ion_molarities
- from ZZUI import ask,ask_num,ask_qty,lines,out
+ from ZZUI import ask,ask_f,ask_num,ask_qty,lines,out
  out("M = n/V   x = unknown")
- f=ask("Solute formula? ")
+ f=ask_f("Solute formula? ","nacl")
  M=ask_num("M (mol/L)? ",unknown_ok=True)
  t=ask("Solute g or mol (x)? ")
  V=ask_qty("V (mL/L)? ",V_UNITS,"mL",unknown_ok=True)

@@ -1,5 +1,5 @@
 def ionic_formula(cation,anion):
- from ZZELE3 import charge_text
+ from ZZELE4 import charge_text
  from ZZION2 import parse_ion
  from ZZION4 import _paren,anion_name,cation_name
  from ZZNUM2 import _lcm,signed

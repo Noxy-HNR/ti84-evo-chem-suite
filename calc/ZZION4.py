@@ -1,8 +1,8 @@
 _ROMAN=('','I','II','III','IV','V','VI','VII','VIII')
 def _ox_simple(counts,charge,notes):
  from ZZELE1 import zof
- from ZZELE2 import group_z
- from ZZELE3 import en_of,is_metal
+ from ZZELE3 import group_z
+ from ZZELE4 import en_of,is_metal
  from ZZION3 import _typical_negative
  from ZZNUM2 import signed
  known=[]
@@ -50,8 +50,8 @@ def _ox_simple(counts,charge,notes):
   notes.append("Sum check off by "+str(rest))
  return out
 def oxidation_states(text):
- from ZZELE2 import counts_of,parse_formula
- from ZZELE3 import charge_text
+ from ZZELE3 import counts_of,parse_formula
+ from ZZELE4 import charge_text
  from ZZION1 import ion_lookup
  from ZZION3 import _frac_text,split_ionic
  counts,charge=parse_formula(text)

@@ -1,6 +1,6 @@
 def _max_shell(sym):
  from ZZELE1 import zof
- from ZZELE2 import group_z,period_z
+ from ZZELE3 import group_z,period_z
  if period_z(zof(sym))>=3 and group_z(zof(sym))>=13:
   return 14 if sym in("Xe","I","Kr")else 12
  return 8
@@ -11,8 +11,8 @@ def _min_shell(sym):
   return 4
  return 8
 def lewis_options(formula_text):
- from ZZELE2 import parse_formula,valence_of
- from ZZELE3 import en_of
+ from ZZELE3 import parse_formula,valence_of
+ from ZZELE4 import en_of
  counts,charge=parse_formula(formula_text)
  atoms=[]
  for sym,n in counts:

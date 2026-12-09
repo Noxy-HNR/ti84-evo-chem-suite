@@ -34,7 +34,7 @@ def _c_for(prompt):
    if k.isdigit()and 1<=int(k)<=len(rows):
     return t,rows[int(k)-1]["c"]
    continue
-  out(t+" not on sheet; type its c")
+  out("Not on sheet; type its c")
   cv=ask_num("c (J/g C)? ",unknown_ok=True)
   return t,(None if cv=="?" else cv)
 def _is_water(name):

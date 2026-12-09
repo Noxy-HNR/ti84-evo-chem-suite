@@ -8,18 +8,18 @@ For chains (C2H6, H2O2) use SIGMAPI instead.
 """
 
 from ZZNUM import signed
-from ZZUI import out, lines, ask, run
+from ZZUI import out, lines, ask, ask_f, run
 from ZZATOM import (analyze, lewis_options, form_text, vsepr)
 
 
 def do_analyze():
-    f = ask("Formula? ")
+    f = ask_f("Formula? ", "xef4, so4^2-, ch2o")
     res, v, rows = analyze(f)
     lines(rows)
 
 
 def do_forms():
-    f = ask("Formula? ")
+    f = ask_f("Formula? ", "no3-, o3")
     res = lewis_options(f)
     out("Octet-first forms, best 1st:")
     out("FC order: center, then")
@@ -39,8 +39,7 @@ def do_forms():
 
 
 def do_compare():
-    out("Species with spaces:")
-    fs = ask("Formulas? ").replace(",", " ").split()
+    fs = ask_f("Formulas? ", "co2 h2o nh3").replace(",", " ").split()
     best = None
     for f in fs:
         try:

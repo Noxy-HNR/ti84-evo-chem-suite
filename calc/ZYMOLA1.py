@@ -1,24 +1,24 @@
 def do_mass():
- from ZZELE2 import molar_mass
- from ZZUI import ask,lines,out
- f=ask("Formula? ")
+ from ZZELE3 import molar_mass
+ from ZZUI import ask_f,lines,out
+ f=ask_f("Formula? ","fe2(so4)3, cuso4*5h2o")
  m,steps=molar_mass(f)
  lines(steps)
  out("Answer: "+("%.2f"%m)+" g/mol")
 def do_percent():
- from ZZELE2 import percent_comp
- from ZZUI import ask,out
- f=ask("Formula? ")
+ from ZZELE3 import percent_comp
+ from ZZUI import ask_f,out
+ f=ask_f("Formula? ","c6h12o6")
  rows,total=percent_comp(f)
  out("M = "+("%.3f"%total)+" g/mol")
  for sym,pct in rows:
   out(sym+": "+("%.2f"%pct)+" %")
 def do_convert():
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import exact,fnum,g
  from ZZNUM2 import div,mul
- from ZZUI import ask,ask_num,out
- f=ask("Formula? ")
+ from ZZUI import ask_f,ask_num,out
+ f=ask_f("Formula? ","nacl")
  m,unused=molar_mass(f)
  out("M = "+("%.3f"%m)+" g/mol")
  out("Give grams OR blank:")
@@ -34,27 +34,29 @@ def do_convert():
  out(fnum(mol)+" mol x "+g(m,6))
  out(" = "+fnum(grams)+" g")
 def do_valence():
- from ZZELE2 import total_valence
- from ZZUI import ask,lines,out
- out("Charge: SO4^2-, NH4+")
- f=ask("Formula? ")
+ from ZZELE3 import total_valence
+ from ZZUI import ask_f,lines
+ f=ask_f("Formula? ","so4^2-, nh4+, co2")
  total,steps=total_valence(f)
  lines(steps)
 def do_ox():
  from ZZION4 import oxidation_states
- from ZZUI import ask,lines,out
- out("Charge: SO4^2-, NH4+")
- f=ask("Formula? ")
+ from ZZUI import ask_f,lines
+ f=ask_f("Formula? ","cr2o7^2-, h2so4")
  rows,steps=oxidation_states(f)
  lines(steps)
+def _ion(t):
+ from ZZUI import chem
+ from ZZION1 import _name_to_ion
+ return t if _name_to_ion(t)else chem(t)
 def do_ionic():
  from ZZION5 import ionic_formula
  from ZZNAM1 import element_pair
  from ZZUI import ask,lines,out
- out("Fe3+ / iron(III), I- / iodide")
- out("or two elements: Mg, N")
- c=ask("Cation? ")
- a=ask("Anion? ")
+ out("e.g. fe3+ or iron(iii), then")
+ out("i- or iodide; or mg, then n")
+ c=_ion(ask("Cation? "))
+ a=_ion(ask("Anion? "))
  if c[-1:]not in "+-" and a[-1:]not in "+-" and "(" not in c+a:
   try:
    formula,name,steps=element_pair(c.strip(),a.strip())
@@ -69,10 +71,13 @@ def do_ionic():
 def do_name():
  from ZZNAM1 import formula_from_name
  from ZZNAM2 import name_any
- from ZZUI import ask,out
+ from ZZUI import ask,chem,out
  out("Formula -> name, or a")
  out("covalent name -> formula")
+ out("e.g. n2o4 or sulfur dioxide")
  t=ask("Formula or name? ").strip()
+ if " " not in t:
+  t=chem(t)
  if " " in t and t==t.lower():
   f=formula_from_name(t)
   out(t+" = "+f)

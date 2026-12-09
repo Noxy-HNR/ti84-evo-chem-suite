@@ -1,5 +1,5 @@
 def config_element(text,ground=None):
- from ZZELE3 import sym_of
+ from ZZELE4 import sym_of
  from ZZQN1 import NOBLE,parse_config
  core,items=parse_config(text)
  z=core+sum(c for n,l,c in items)
@@ -33,7 +33,7 @@ def config_element(text,ground=None):
   steps.append("Ground state? "+("yes" if same else "NO (excited/ion)"))
  return sym_of(z),z,steps
 def en_order(symbols):
- from ZZELE3 import en_of
+ from ZZELE4 import en_of
  rows=[]
  for s in symbols:
   e=en_of(s)
@@ -45,7 +45,7 @@ def en_order(symbols):
  lines.append("Increasing: "+" < ".join([s for e,s in rows]))
  return[s for e,s in rows],lines
 def bond_type(a,b):
- from ZZELE3 import en_of
+ from ZZELE4 import en_of
  d=abs(en_of(a)-en_of(b))
  if d<0.4:
   kind="nonpolar covalent"

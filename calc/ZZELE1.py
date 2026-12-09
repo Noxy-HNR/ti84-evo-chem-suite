@@ -18,44 +18,27 @@ def zof(sym):
   if _SYM[i]==sym:
    return i+1
  return 0
-def split_charge(text):
- s=text.strip()
- if "^" in s:
-  base,ch=s.split("^",1)
-  ch=ch.strip()
-  if not ch:
-   raise ValueError("Charge missing after ^")
-  if ch[0]in "+-":
-   sign=ch[0]
-   mag=ch[1:]
-  else:
-   sign=ch[-1]
-   mag=ch[:-1]
-  if sign not in "+-":
-   raise ValueError("Charge needs + or -")
-  n=int(mag)if mag else 1
-  return base.strip(),(n if sign=="+" else-n)
- if s[-1:]in "+-" and len(s)>1:
-  from ZZION2 import parse_ion
-  return parse_ion(s)
- return s,0
-def _read_int(s,i):
- j=i
- while j<len(s)and s[j].isdigit():
-  j+=1
- if j==i:
-  return 1,i
- return int(s[i:j]),j
-STATES=("(aq)","(s)","(l)","(g)")
-def strip_state(text):
- s=text.strip()
- for st in STATES:
-  if s[-len(st):]==st:
-   return s[:-len(st)].strip(),st
- return s,""
-def _addc(counts,sym,n):
- for item in counts:
-  if item[0]==sym:
-   item[1]+=n
-   return
- counts.append([sym,n])
+_RARE=("ce pr nd pm sm eu gd tb dy ho er tm yb lu hf ac th pa np pu am " "cm bk cf es fm md no lr rf db sg bh hs mt ds rg cn nh fl mc lv " "ts og po os nb at fr tc")
+def _sym_cost(s,a,k,sym):
+ rest=s[k+2:]
+ if sym=="co":
+  if k==a:
+   b=a-1
+   while b>=0 and s[b].isdigit():
+    b-=1
+   if b<0 or s[b]in " +>=:[*.":
+    if(rest[:1]and rest[:1]in "(^")or rest[:2]in("cl","br")or rest[:3]=="so4":
+     return 1
+    r=rest
+    while r[:1].isdigit():
+     r=r[1:]
+    if r[:1]=="+" and r[1:2]in(""," ","(",")","+"):
+     return 1
+  return 3
+ if sym=="cs":
+  return 3 if rest[:1].isdigit()else 1
+ if sym=="sc":
+  return 3
+ if sym in _RARE.split():
+  return 10
+ return 1

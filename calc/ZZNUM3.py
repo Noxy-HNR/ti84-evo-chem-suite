@@ -39,6 +39,26 @@ R_J=8.31446
 NA=6.02214e23
 H_PLANCK=6.62607e-34
 C_LIGHT=299792458.0
+def unit_name(text):
+ from ZZNUM2 import PREFIXES,UNITS,_split_power,_unit_exact
+ u=text.strip()
+ core,power=_split_power(u)
+ tail=u[len(core):]
+ if _unit_exact(core)is not None:
+  if core[-1:]=="l" and core[-3:]!="mol":
+   return core[:-1]+"L"+tail
+  return u
+ low=core.lower()
+ for sym,dim,f,pre in UNITS:
+  if low==sym.lower():
+   return sym+tail
+ best=None
+ for sym,dim,f,pre in UNITS:
+  if pre and len(low)>len(sym)and low[-len(sym):]==sym.lower():
+   for p,pf in PREFIXES:
+    if low[:-len(sym)]==p.lower()and(best is None or pf<best[0]):
+     best=(pf,p+sym)
+ return best[1]+tail if best else u
 def convert(value,from_unit,to_unit):
  f1,d1=unit_info(from_unit)
  f2,d2=unit_info(to_unit)

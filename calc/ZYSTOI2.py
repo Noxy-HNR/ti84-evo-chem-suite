@@ -3,7 +3,7 @@ T_UNITS='temp'
 def do_convert():
  from ZZNUM1 import fmt,fnum,parse_num
  from ZZNUM2 import fdp
- from ZZNUM3 import convert,unit_info
+ from ZZNUM3 import convert,unit_info,unit_name
  from ZZUI import ask,out,split_num_unit
  out("e.g. 3.2 nm -> pm, 25 C -> K")
  out("Prefixes da h k M G T P E Z Y")
@@ -16,7 +16,8 @@ def do_convert():
    continue
   break
  n=parse_num(num)
- to=ask("Convert to? ")
+ unit=unit_name(unit)
+ to=unit_name(ask("Convert to? "))
  v=convert(n.v,unit,to)
  f1,dim=unit_info(unit)
  if dim=="temp":
@@ -27,22 +28,23 @@ def do_convert():
   f2,d2=unit_info(to)
   out("(1 "+unit+" = "+fmt(f1/f2,6)+" "+to+")")
 def do_react():
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZEQN3 import balanced
  from ZZGAS1 import ideal_gas
  from ZZNUM1 import Num,exact,fmt,fnum,g,parse_num
  from ZZNUM2 import div,mul
  from ZZSTO1 import amount_to_mol
- from ZZUI import ask,ask_int,ask_qty,ask_yes,lines,out,split_num_unit
+ from ZZUI import ask,ask_f,ask_int,ask_qty,ask_yes,lines,out,split_num_unit
  out("Known amount -> other species")
- eq=ask("Equation? ")
+ eq=ask_f("Equation? ","h2 + o2 : h2o")
  lf,rf,coefs,steps=balanced(eq)
  lines(steps)
  sp=lf+rf
  for i in range(len(sp)):
   out(str(i+1)+" "+sp[i])
  a=ask_int("Known species #? ",1,len(sp))
- out("g, mol, or mL + M")
+ out("e.g. 5.0 g, 0.20 mol, or")
+ out("25.0 ml 0.100 m")
  n,st=amount_to_mol(ask("Amount? "),sp[a-1])
  lines(st)
  b=ask_int("Find species #? ",1,len(sp))

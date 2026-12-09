@@ -37,11 +37,11 @@ def rows():
    yield r
   data=None
 def _comp(formula):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  counts,charge=parse_formula(formula)
  return sorted([(s,n)for s,n in counts]),charge
 def find(text):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  base,state=strip_state(text)
  want=_comp(base)
  st=state[1:-1]if state else ""
@@ -93,7 +93,7 @@ def _dp(n):
  return n.dp if n.dp is not None else 6
 _DIATOMIC=("H","N","O","F","Cl","Br","I")
 def standard_element(sym):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  for r in rows():
   f,st,h,gg,s=r.split("|")
   if h!="0":

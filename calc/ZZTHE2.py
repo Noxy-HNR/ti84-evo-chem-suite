@@ -1,6 +1,6 @@
 def formation(text):
- from ZZELE1 import strip_state
- from ZZELE2 import parse_formula
+ from ZZELE2 import strip_state
+ from ZZELE3 import parse_formula
  from ZZTHE1 import frac_text,standard_element
  base,state=strip_state(text)
  counts,ch=parse_formula(base)

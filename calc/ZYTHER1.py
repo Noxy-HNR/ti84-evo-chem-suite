@@ -28,10 +28,10 @@ def do_reaction():
  from ZZEQN3 import balanced
  from ZZNUM2 import fdp
  from ZZTHE1 import crossover,k_from_dg,reaction,spontaneity
- from ZZUI import KEEP,ask,ask_yes,lines,out
+ from ZZUI import KEEP,ask_f,ask_yes,lines,out
  out("Include states, e.g.")
- out("CH4(g)+2O2(g)->CO2(g)+2H2O(l)")
- eq=ask("Equation? ")
+ out("ch4(g)+2o2(g):co2(g)+2h2o(l)")
+ eq=ask_f("Equation? ")
  lf,rf,coefs,steps=balanced(eq)
  lines(steps)
  rows={}
@@ -70,12 +70,12 @@ def do_reaction():
  if "dH" in res and ask_yes("Heat for a mass?"):
   _heat(res["dH"],lf,rf,coefs)
 def _heat(dh,lf,rf,coefs):
- from ZZELE1 import strip_state
- from ZZELE2 import molar_mass
+ from ZZELE2 import strip_state
+ from ZZELE3 import molar_mass
  from ZZNUM1 import Num,exact,fnum,g
  from ZZNUM2 import div,fdp,mul,times
- from ZZUI import ask,ask_num,out
- sp=ask("Which species? ")
+ from ZZUI import ask_f,ask_num,out
+ sp=ask_f("Which species? ")
  names=[strip_state(f)[0]for f in lf+rf]
  key=strip_state(sp)[0]
  if key not in names:
@@ -110,8 +110,8 @@ def do_gibbs_t():
 def do_lookup():
  from ZZNUM2 import fdp
  from ZZTHE1 import find
- from ZZUI import ask,out
- sp=ask("Species, e.g. CO2(g)? ")
+ from ZZUI import ask_f,out
+ sp=ask_f("Species? ","co2(g), al3+(aq)")
  rows=find(sp)
  if not rows:
   out("Not in table")

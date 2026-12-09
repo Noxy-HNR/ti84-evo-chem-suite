@@ -1,7 +1,7 @@
 STRONG_ACIDS=('HCl','HBr','HI','HNO3','HClO4','HClO3','H2SO4')
 def _species_ions(formula,coef,state):
- from ZZELE1 import strip_state
- from ZZELE3 import charge_text
+ from ZZELE2 import strip_state
+ from ZZELE4 import charge_text
  from ZZION3 import split_ionic
  s=strip_state(formula)[0]
  if state!="(aq)":
@@ -29,7 +29,7 @@ def _side_text(items):
    parts.append((str(n)if n!=1 else "")+t)
  return " + ".join(parts)
 def equations(reactants,products,states=None):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZEQN2 import balance
  from ZZNUM2 import _gcd
  from ZZRXN4 import state_of

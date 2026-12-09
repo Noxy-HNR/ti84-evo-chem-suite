@@ -35,8 +35,8 @@ def _coef(sp):
   return _norm(int(whole or "0")*den+int(frac or "0"),den),rest
  return(int(t),1),rest
 def parse_side_eq(text):
- from ZZELE1 import strip_state
- from ZZELE2 import parse_formula
+ from ZZELE2 import strip_state
+ from ZZELE3 import parse_formula
  from ZZEQN1 import _split_species
  for arrow in("->","=",">",":"):
   if arrow in text:

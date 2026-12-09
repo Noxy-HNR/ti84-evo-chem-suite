@@ -2,11 +2,11 @@ def _atm_text(p):
  from ZZNUM1 import fmt,fnum
  return fnum(p)+" atm = "+fmt(p.v*760.0,p.sf)+" torr"
 def do_water():
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZGAS1 import ideal_gas
  from ZZNUM1 import add,exact,fnum,g,neg
  from ZZNUM2 import mul
- from ZZUI import ask,ask_qty,lines,out
+ from ZZUI import ask_f,ask_qty,lines,out
  out("Gas collected over water")
  out("No unit: atm and K (as GAS)")
  Pt,u=ask_qty("P total? ","pres","atm")
@@ -15,7 +15,7 @@ def do_water():
  Pw,u2=ask_qty("P H2O? ","pres","atm")
  V,vu=ask_qty("V (L or mL)? ","vol","L")
  T,tu=ask_qty("T (K, or 25 C)? ","temp","K")
- f=ask("Formula (blank skip)? ")
+ f=ask_f("Formula (blank skip)? ","h2")
  Pg=add(Pt,neg(Pw))
  if Pg.v<=0:
   raise ValueError("P H2O must be < P total")
@@ -31,13 +31,14 @@ def do_water():
 def _amounts():
  from ZZNUM1 import Num,parse_num
  from ZZSTO1 import amount_to_mol
- from ZZUI import ask,lines,out,split_num_unit
- out("Name/formula, then amount:")
- out("g, mol, or particle count")
+ from ZZUI import ask,ask_f,lines,out,split_num_unit
+ out("Formula, then amount:")
+ out("e.g. n2, then 2.0 g, 0.5 mol")
+ out("or a particle count: 6")
  out("blank name ends")
  rows=[]
  while True:
-  name=ask("Gas "+str(len(rows)+1)+"? ")
+  name=ask_f("Gas "+str(len(rows)+1)+"? ")
   if not name:
    break
   t=ask("  amount? ")

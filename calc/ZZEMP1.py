@@ -10,7 +10,7 @@ def _whole(ratios):
    return k,[int(round(r*k))for r in ratios]
  return 1,[int(round(r))for r in ratios]
 def empirical(pairs):
- from ZZELE2 import mass_of
+ from ZZELE3 import mass_of
  from ZZNUM1 import g
  steps=[]
  mols=[]
@@ -31,7 +31,7 @@ def empirical(pairs):
  steps.append("Empirical: "+text)
  return text,steps
 def molecular(empirical_text,molar):
- from ZZELE2 import molar_mass,parse_formula
+ from ZZELE3 import molar_mass,parse_formula
  from ZZNUM1 import g
  em,unused=molar_mass(empirical_text)
  k=int(round(molar/em))
@@ -43,7 +43,7 @@ def molecular(empirical_text,molar):
   text+=sym+(str(n*k)if n*k!=1 else "")
  return text,["Emp. mass = "+g(em,5),"n = "+g(molar,5)+"/"+g(em,5)+" = "+g(molar/em,3),"Molecular: "+text]
 def combustion(sample,co2,h2o,other="O"):
- from ZZELE2 import mass_of
+ from ZZELE3 import mass_of
  from ZZNUM1 import g
  mC=co2*mass_of("C")/(mass_of("C")+2*mass_of("O"))
  mH=h2o*2*mass_of("H")/(2*mass_of("H")+mass_of("O"))

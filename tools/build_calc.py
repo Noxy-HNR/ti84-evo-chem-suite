@@ -31,10 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "calc")
 
 PROGRAMS = ["MOLAR", "STOICH", "GAS", "GASMIX", "EMPIRIC", "BONDS", "SIGMAPI",
-            "RXN", "QNUM", "SHAPE", "THERMO", "HEAT", "MEASURE"]
+            "RXN", "QNUM", "SHAPE", "THERMO", "HEAT"]
 LIB = ["ZZNUM", "ZZELEM", "ZZION", "ZZEQN", "ZZGASL", "ZZSTO", "ZZEMP", "ZZQN",
-       "ZZCHEM", "ZZATOM", "ZZBOND", "ZZRXN", "ZZTHERM", "ZZHEAT", "ZZMEAS",
-       "ZZNAME", "ZZHESS", "ZZRYD"]
+       "ZZCHEM", "ZZATOM", "ZZBOND", "ZZRXN", "ZZTHERM", "ZZHEAT",
+       "ZZNAME", "ZZHESS"]
 CORE = "ZZUI"                       # kept whole: programs and ASTART need it
 COPY = ["ASTART", "ZZMENU", "ZZTDAT1", "ZZTDAT2", "ZZTDAT3", "ZZTDAT4"]          # picture programs need ti_draw: not on the Evo
 GROUP_LIMIT = 3500                  # bytes of stripped code per module

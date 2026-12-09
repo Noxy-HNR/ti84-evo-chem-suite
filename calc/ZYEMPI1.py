@@ -1,12 +1,13 @@
 def do_masses():
  from ZZELE1 import zof
  from ZZEMP1 import empirical,molecular
- from ZZUI import ask,ask_num,lines,out
+ from ZZUI import ask_num,ask_sym,lines,out
  out("Element then grams or %.")
+ out("e.g. c, then 40.0")
  out("Blank element to finish.")
  pairs=[]
  while True:
-  sym=ask("Element? ")
+  sym=ask_sym("Element? ")
   if not sym:
    break
   if not zof(sym):
@@ -25,12 +26,12 @@ def do_masses():
   lines(st)
 def do_combustion():
  from ZZEMP1 import combustion,molecular
- from ZZUI import ask,ask_num,lines,out
+ from ZZUI import ask_num,ask_sym,lines,out
  out("CxHy(Oz) burned in O2.")
  s=ask_num("Sample g? ")
  c=ask_num("CO2 g? ")
  h=ask_num("H2O g? ")
- other=ask("3rd element (O)? ")or "O"
+ other=ask_sym("3rd element (O)? ")or "O"
  text,st=combustion(s.v,c.v,h.v,other)
  lines(st)
  M=ask_num("Molar mass (blank)? ",blank_ok=True)
@@ -39,8 +40,8 @@ def do_combustion():
   lines(st)
 def do_molecular():
  from ZZEMP1 import molecular
- from ZZUI import ask,ask_num,lines
- text=ask("Empirical formula? ")
+ from ZZUI import ask_f,ask_num,lines
+ text=ask_f("Empirical formula? ","ch2o")
  M=ask_num("Molar mass? ")
  f,st=molecular(text,M.v)
  lines(st)

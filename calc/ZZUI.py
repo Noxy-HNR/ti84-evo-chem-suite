@@ -28,6 +28,28 @@ def ask(prompt):
  if s in("q","Q"):
   raise Back()
  return s.replace("**","^")
+def chem(s):
+ from ZZELE2 import fix_case
+ t,amb=fix_case(s)
+ if amb:
+  out("Read as "+t)
+ return t
+def ask_f(prompt,eg=""):
+ if eg:
+  out("e.g. "+eg)
+ return chem(ask(prompt))
+def ask_sym(prompt,eg=""):
+ if eg:
+  out("e.g. "+eg)
+ w=[]
+ for t in ask(prompt).replace(","," ").split():
+  if t==t.lower():
+   k=0
+   while k<len(t)and not t[k].isalpha():
+    k+=1
+   t=t[:k]+t[k:k+1].upper()+t[k+1:]
+  w.append(t)
+ return " ".join(w)
 def pause():
  _count[0]=0
  input("  ...ENTER")
@@ -83,6 +105,9 @@ def ask_qty(prompt,dim,default,unknown_ok=False,blank_ok=False):
   except ValueError as e:
    out(str(e))
    continue
+  if d!=dim and dim=="conc" and unit[-1:]=="m":
+   unit=unit[:-1]+"M"
+   factor,d=unit_info(unit)
   if d!=dim:
    out(unit+" is not a "+dim+" unit")
    continue

@@ -46,13 +46,13 @@ def _rule(cat,an,catq):
  return True,"no rule; assumed soluble"
 STRONG_ACIDS=("HCl","HBr","HI","HNO3","HClO4","HClO3","H2SO4")
 def is_element(f):
- from ZZELE1 import strip_state
- from ZZELE2 import parse_formula
+ from ZZELE2 import strip_state
+ from ZZELE3 import parse_formula
  s,st=strip_state(f)
  counts,ch=parse_formula(s)
  return len(counts)==1 and ch==0
 def state_of(formula):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZION3 import split_ionic
  from ZZRXN3 import solubility
  s,st=strip_state(formula)
@@ -75,8 +75,8 @@ def state_of(formula):
  return "(aq)"
 ACTIVITY=("Li","K","Ba","Ca","Na","Mg","Al","Mn","Zn","Cr","Fe","Cd","Co","Ni","Sn","Pb","H","Cu","Ag","Pd","Au")
 def precipitates(formulas):
- from ZZELE1 import strip_state
- from ZZELE3 import charge_text
+ from ZZELE2 import strip_state
+ from ZZELE4 import charge_text
  from ZZION3 import split_ionic
  from ZZION5 import ionic_formula
  from ZZRXN3 import solubility

@@ -1,9 +1,9 @@
 ACTIVITY=('Li','K','Ba','Ca','Na','Mg','Al','Mn','Zn','Cr','Fe','Cd','Co','Ni','Sn','Pb','H','Cu','Ag','Pd','Au')
 STRONG_ACIDS=('HCl','HBr','HI','HNO3','HClO4','HClO3','H2SO4')
 def predict(a,b):
- from ZZELE1 import strip_state
- from ZZELE2 import parse_formula
- from ZZELE3 import charge_text,is_metal
+ from ZZELE2 import strip_state
+ from ZZELE3 import parse_formula
+ from ZZELE4 import charge_text,is_metal
  from ZZION3 import split_ionic
  from ZZION5 import ionic_formula
  from ZZRXN1 import _metal_q

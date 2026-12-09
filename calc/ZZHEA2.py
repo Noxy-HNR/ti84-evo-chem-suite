@@ -73,7 +73,7 @@ def coffee_cup(m,c,ti,tf,mol):
  steps=["dT = "+fdp(dt.v,dt.dp)+" C","q soln = m c dT = "+fnum(qs)+" J","q rxn = -q soln = "+fnum(qr)+" J","dH = q rxn / n","   = "+fmt(qr.v/1000.0,qr.sf)+" kJ / "+fnum(mol),"   = "+fnum(dh)+" kJ/mol"]
  return dh,steps
 def phase_change(mass,formula,dh_kj):
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import exact,fnum,g
  from ZZNUM2 import div,mul
  mm,unused=molar_mass(formula)

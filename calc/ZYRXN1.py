@@ -3,9 +3,9 @@ def do_predict():
  from ZZEQN3 import balanced
  from ZZRXN2 import predict
  from ZZRXN3 import equations
- from ZZUI import ask,lines
- a=ask("Reactant 1? ")
- b=ask("Reactant 2? ")
+ from ZZUI import ask_f,lines
+ a=ask_f("Reactant 1? ","zn, then hcl")
+ b=ask_f("Reactant 2? ")
  p=predict(a,b)
  lines(p["notes"])
  if p["kind"]=="none":
@@ -29,19 +29,20 @@ def _show(eq):
 def do_given():
  from ZZEQN1 import parse_equation
  from ZZRXN3 import equations
- from ZZUI import ask,out
+ from ZZUI import ask_f,out
  out("Products you already know:")
- eq=ask("Equation? ")
+ eq=ask_f("Equation? ","agno3 + nacl : agcl + nano3")
  left,right=parse_equation(eq)
  r=equations([f for c,f in left],[f for c,f in right])
  _show(r)
 def do_mix():
  from ZZRXN4 import precipitates
- from ZZUI import ask,out
+ from ZZUI import ask_f,out
  out("Solutions mixed; blank ends")
+ out("e.g. agno3, then nacl")
  fs=[]
  while True:
-  f=ask("Solution "+str(len(fs)+1)+"? ")
+  f=ask_f("Solution "+str(len(fs)+1)+"? ")
   if not f:
    break
   fs.append(f)
@@ -52,7 +53,7 @@ def do_mix():
   out("PPT: "+f)
   out("  "+why)
 def dissolution(f):
- from ZZELE3 import charge_text
+ from ZZELE4 import charge_text
  from ZZION3 import split_ionic
  sp=split_ionic(f)
  if not sp:
@@ -64,8 +65,8 @@ def dissolution(f):
 def do_soluble():
  from ZZION3 import split_ionic
  from ZZRXN3 import solubility
- from ZZUI import ask,out
- f=ask("Compound? ")
+ from ZZUI import ask_f,out
+ f=ask_f("Compound? ","pbcl2, nh4no3")
  sp=split_ionic(f)
  if not sp:
   out("Not recognised as ionic.")
@@ -85,8 +86,8 @@ def do_activity():
  out("listed after it.")
 def do_acid():
  from ZZRXN5 import acid_info
- from ZZUI import ask,out
- f=ask("Acid formula? ")
+ from ZZUI import ask_f,out
+ f=ask_f("Acid formula? ","h2so4, hc2h3o2")
  info=acid_info(f)
  if not info:
   out("Not an H+ acid formula.")
@@ -96,10 +97,10 @@ def do_acid():
  out("Anion: "+info["anion"])
 def do_redox():
  from ZZRXN5 import redox
- from ZZUI import ask,lines,out
+ from ZZUI import ask_f,lines,out
  out("Equation or half-reaction")
- out("e.g. Zn + CuSO4 -> ZnSO4 + Cu")
- r=redox(ask("Equation? "))
+ out("e.g. zn + cuso4 : znso4 + cu")
+ r=redox(ask_f("Equation? "))
  lines(r["rows"])
  if r["note"]:
   out(r["note"])
@@ -115,9 +116,9 @@ def do_redox():
   out("Oxidizing agent: "+", ".join(r["ox_agent"]))
 def do_type():
  from ZZRXN6 import classify
- from ZZUI import ask,out
+ from ZZUI import ask_f,out
  out("Add states if known: (s)(aq)")
- for kind,why in classify(ask("Equation? ")):
+ for kind,why in classify(ask_f("Equation? ","2h2 + o2 : 2h2o")):
   out(kind.upper())
   if why:
    out("  "+why)

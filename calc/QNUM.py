@@ -23,7 +23,4 @@ def _7():
 def _8():
  from ZYQNUM2 import do_photon
  do_photon()
-def _9():
- from ZYQNUM3 import do_hline
- do_hline()
-run('QNUM',['Check n,l,ml,ms','All sets for subshell','Max e- for n,l,ml,ms','Config -> element','Atom/ion/isotope facts','Trend: EN, size, IE','Bond polarity dEN','Photon: lambda nu E','H atom line (Rydberg)'],[_1,_2,_3,_4,_5,_6,_7,_8,_9])
+run('QNUM',['Check n,l,ml,ms','All sets for subshell','Max e- for n,l,ml,ms','Config -> element','Atom/ion/isotope facts','Trend: EN, size, IE','Bond polarity dEN','Photon: lambda nu E'],[_1,_2,_3,_4,_5,_6,_7,_8])

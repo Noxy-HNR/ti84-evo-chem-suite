@@ -7,7 +7,7 @@ calculator. Type q at any prompt to return to the menu.
 
 from ZZNUM import parse_num, unit_info, fmt, NA, H_PLANCK, C_LIGHT
 from ZZELEM import zof, sym_of, en_of
-from ZZUI import out, lines, ask, ask_int, split_num_unit, run
+from ZZUI import out, lines, ask, ask_int, ask_sym, split_num_unit, run
 from ZZQN import (check_qn, parse_subshell, sets_for,
                       count_electrons, config_element, en_order,
                       bond_type, LETTERS)
@@ -58,7 +58,7 @@ def do_count():
 
 
 def do_config():
-    out("e.g. [Xe]6s2 4f14 5d4")
+    out("e.g. [xe]6s2 4f14 5d4")
     sym, z, st = config_element(ask("Config? "), electron_configuration)
     lines(st)
     out(sym + " = " + name(z))
@@ -94,8 +94,8 @@ def _boxes(shells):
 
 
 def do_atom():
-    out("Te, Fe3+, 37Cl, Cl-37, 2H")
-    t = ask("Atom? ").replace(" ", "")
+    out("e.g. te, fe3+, 37cl, cl-37, 2h")
+    t = ask_sym("Atom? ").replace(" ", "")
     if not t:
         out("Type a symbol, e.g. Te")
         return
@@ -166,8 +166,7 @@ def do_en():
     out("2 atomic radius (size)")
     out("3 ionization energy")
     k = ask("Trend? ")
-    out("Symbols with spaces:")
-    syms = ask("Elements? ").replace(",", " ").split()
+    syms = ask_sym("Elements? ", "na mg cl").split()
     if not syms:
         raise ValueError("Type element symbols")
     if k == "2":
@@ -201,8 +200,8 @@ def _region(nm):
 
 
 def do_photon():
-    out("One of: 486 nm, 6.2e14 Hz,")
-    out("4.1e-19 J, 246 kJ/mol")
+    out("One of: 486 nm, 6.2e14 hz,")
+    out("4.1e-19 j, 246 kj/mol")
     num, unit = split_num_unit(ask("Value + unit? "))
     n = parse_num(num)
     if n.v <= 0:
@@ -237,42 +236,17 @@ def do_photon():
 
 
 def do_polar():
-    a = ask("Atom 1? ")
-    b = ask("Atom 2? ")
+    a = ask_sym("Atom 1? ", "c, then o")
+    b = ask_sym("Atom 2? ")
     d, kind = bond_type(a, b)
     out("dEN = " + ("%.2f" % d))
     out(kind)
     out("(<0.4 nonpolar, <2.0 polar)")
 
 
-def do_hline():
-    out("H atom lines (Rydberg)")
-    out("1 ni, nf -> wavelength")
-    out("2 wavelength + one n")
-    k = ask("Choice? ")
-    if k == "2":
-        from ZZRYD import solve_for_n
-        lam = parse_num(ask("Wavelength (nm)? ")).v
-        which = ask("Known: 1 nf  2 ni? ")
-        n = ask_int("Its value? ", 1, 99)
-        raw, near, st = solve_for_n(lam, n, "ni" if which == "2" else "nf")
-        lines(st)
-        return
-    from ZZRYD import from_levels, series_for
-    ni = ask_int("ni (start)? ", 1, 99)
-    nf = ask_int("nf (end)? ", 1, 99)
-    lam, e, st, kind = from_levels(ni, nf)
-    lines(st)
-    out(kind.upper())
-    s = series_for(min(ni, nf))
-    if s:
-        out("Series: " + s)
-
-
 run("QNUM", ["Check n,l,ml,ms", "All sets for subshell",
              "Max e- for n,l,ml,ms", "Config -> element",
              "Atom/ion/isotope facts", "Trend: EN, size, IE",
-             "Bond polarity dEN", "Photon: lambda nu E",
-             "H atom line (Rydberg)"],
+             "Bond polarity dEN", "Photon: lambda nu E"],
     [do_check, do_sets, do_count, do_config, do_atom, do_en, do_polar,
-     do_photon, do_hline])
+     do_photon])

@@ -25,7 +25,7 @@ def _tokens(text):
   i=k
  return out
 def amount_to_mol(text,formula):
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import exact,fnum,g,parse_num
  from ZZNUM2 import div,mul
  from ZZNUM3 import scale,unit_info
@@ -40,6 +40,8 @@ def amount_to_mol(text,formula):
   if unit.lower()=="mol/l":
    unit="M"
   f,dim=unit_info(unit)if unit else(1.0,"mass")
+  if dim=="len" and unit[-1:]=="m":
+   f,dim=unit_info(unit[:-1]+"M")
   if dim=="conc":
    molar=scale(n,f)
   elif dim=="mass":

@@ -42,7 +42,7 @@ def do_config():
  from ZZCHE2 import electron_configuration
  from ZZQN2 import config_element
  from ZZUI import ask,lines,out
- out("e.g. [Xe]6s2 4f14 5d4")
+ out("e.g. [xe]6s2 4f14 5d4")
  sym,z,st=config_element(ask("Config? "),electron_configuration)
  lines(st)
  out(sym+" = "+name(z))
@@ -75,9 +75,9 @@ def do_atom():
  from ZZCHE2 import block_of,config_string,electron_configuration,group_label,ion_configuration,is_exception,valence_electrons
  from ZZCHE3 import period_of
  from ZZELE1 import zof
- from ZZUI import ask,lines,out
- out("Te, Fe3+, 37Cl, Cl-37, 2H")
- t=ask("Atom? ").replace(" ","")
+ from ZZUI import ask_sym,lines,out
+ out("e.g. te, fe3+, 37cl, cl-37, 2h")
+ t=ask_sym("Atom? ").replace(" ","")
  if not t:
   out("Type a symbol, e.g. Te")
   return

@@ -1,7 +1,7 @@
 def analyze_condensed(text):
  from ZZBON3 import _expected
  from ZZBON4 import parse_condensed
- from ZZELE2 import valence_of
+ from ZZELE3 import valence_of
  atoms,bonds=parse_condensed(text)
  sigma=len(bonds)
  pi=0
@@ -50,7 +50,7 @@ def pad_to(t,n):
   t=t+" "
  return t
 def sigma_pi_formula(formula,rings=0):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  counts,ch=parse_formula(formula)
  C=N=H=X=atoms=0
  for sym,n in counts:

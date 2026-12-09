@@ -1,6 +1,6 @@
 STRONG_ACIDS=('HCl','HBr','HI','HNO3','HClO4','HClO3','H2SO4')
 def acid_info(formula):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZION3 import split_ionic
  s=strip_state(formula)[0]
  sp=split_ionic(s)
@@ -38,7 +38,7 @@ def _num(t):
   return float(a)/float(b)
  return float(t)
 def ox_map(formula):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZION4 import oxidation_states
  rows,st=oxidation_states(strip_state(formula)[0])
  out=[]
@@ -46,7 +46,7 @@ def ox_map(formula):
   out.append((sym,val,_num(val)))
  return out
 def redox(text):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZEQN1 import parse_equation
  clean,el,er=_no_electrons(text)
  left,right=parse_equation(clean)
@@ -79,7 +79,7 @@ def redox(text):
   note="e- on right: oxidation half"
  return{"changes":changes,"ox_agent":ox_agent,"red_agent":red_agent,"rows":rows,"note":note}
 def _base(f):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZION3 import split_ionic
  s=strip_state(f)[0]
  if s=="NH3":

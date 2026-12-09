@@ -1,6 +1,6 @@
 def split_ionic(text):
- from ZZELE1 import split_charge,strip_state
- from ZZELE3 import is_metal
+ from ZZELE2 import split_charge,strip_state
+ from ZZELE4 import is_metal
  from ZZION1 import _MONO_ANION,ion_lookup
  from ZZION2 import _ACID_ALIASES,_top_units
  s,state=strip_state(text)
@@ -82,7 +82,7 @@ def _frac_text(num,den):
  return s
 def _typical_negative(sym):
  from ZZELE1 import zof
- from ZZELE2 import group_z
+ from ZZELE3 import group_z
  gr=group_z(zof(sym))
  if gr==17:
   return-1

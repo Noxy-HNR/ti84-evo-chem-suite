@@ -1,15 +1,9 @@
 """ZZCHEM.py -- element data, electron configurations, periodic-table
-positions and orbital box helpers. Photon/Rydberg math is in ZZRYD,
-the Lewis-structure builder in ZZLEWB (split to save calculator memory).
+positions and orbital box helpers. Used by QNUM (element -> configuration
+and box diagram) and by extras/ORBITAL.
 
-
-Pure Python. Nothing here imports ti_draw or ti_system, so every
-function can be exercised with plain desktop CPython long before it
-reaches the calculator.
-
-Imported by PTABLE.py, ORBITAL.py and RYDBERG.py, each of which is a
-separate standalone program with its own menu loop. Transfer this file
-to the calculator alongside them.
+Pure Python: nothing here imports ti_draw or ti_system, so every function
+runs on desktop CPython too.
 
 On TI hardware a cross-program import is written
 

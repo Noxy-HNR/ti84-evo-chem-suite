@@ -26,14 +26,15 @@ def _num(t):
  from ZZNUM1 import parse_num
  return None if t=="x" else parse_num(t)
 def _comp(f):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  counts,ch=parse_formula(f)
  return sorted([(s,n)for s,n in counts])
 def find(text):
+ from ZZELE2 import fix_case
  q=text.strip()
  low=q.lower()
  try:
-  want=_comp(q)
+  want=_comp(fix_case(q)[0])
  except ValueError:
   want=None
  out=[]

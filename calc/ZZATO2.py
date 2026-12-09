@@ -21,7 +21,7 @@ def resonance(res,form):
     out.append(f)
  return out
 def vsepr(res,form):
- from ZZELE3 import en_of
+ from ZZELE4 import en_of
  bonded=len(res["ligands"])
  lone_regions=(form["clone"]+1)//2
  steric=bonded+lone_regions

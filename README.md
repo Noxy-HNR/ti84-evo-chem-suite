@@ -18,9 +18,17 @@ card, or print on letter paper and cut it out.
 
 ## What goes on the calculator
 
-**Send the files in [`calc/`](calc) and nothing else: 88 files.** First
+**Send the files in [`calc/`](calc) and nothing else: 82 files.** First
 delete every Python file already on the calculator, including older
 uploads (`ZZFORM.py`, `ZZNUM.py` and so on).
+
+**Typing in lowercase is fine.** The Evo types lowercase letters, so
+every prompt reads `fe2(so4)3` as Fe2(SO4)3, `0.100 m` as 0.100 M and
+`25 c` as 25 C. Each chemistry prompt shows an `e.g.` line first. When
+letters could be read two ways the tool prints `Read as ...`: `co2` is
+CO2, while `co^2+`, `cocl2` and `co(no3)2` are cobalt and `cscl` is
+cesium. Type any capital letter (a A # menu) to have the input taken
+exactly as typed. `:` works as the arrow: `h2 + o2 : h2o`.
 
 Why a separate build: on the TI-84 Evo every Python file stored on the
 calculator uses Python's working memory, about a third of a byte per byte
@@ -43,11 +51,11 @@ Programs: `ASTART` plus the 13 exam tools. Everything named `ZY...` or
 Rebuild after changing the source: `python tools/build_calc.py`.
 
 `extras/` stays on the computer: `SHELLCHK` (send once to check the
-calculator, then delete), `DIAG`, and the picture programs `PTABLE`,
-`RYDBERG`, `LEWIS`, `ORBITAL`, `HYBRID` and `VSEPR`. **The TI-84 Evo has no
+calculator, then delete), `DIAG`, and the picture programs `LEWIS`,
+`ORBITAL`, `HYBRID` and `VSEPR`. **The TI-84 Evo has no
 `ti_draw` module**, so the picture programs cannot run on it. Their
 content is covered by the text tools: QNUM (configurations, box diagrams,
-photons, hydrogen lines) and SHAPE (Lewis structures, VSEPR).
+photons) and SHAPE (Lewis structures, VSEPR).
 
 ## Exam tools (shell programs)
 
@@ -70,15 +78,14 @@ at any prompt goes back to the menu.
 | `QNUM` | Check (n, l, mₗ, mₛ), list every set for a subshell, count electrons for given quantum numbers, configuration → element, atom/ion/isotope facts (protons, electrons, neutrons from `37Cl` or `Cl-37`, valence e⁻, shells, orbital box diagram, unpaired e⁻), ordering by electronegativity, atomic size or ionization energy, bond polarity, photon λ ↔ ν ↔ E with spectrum region |
 | `SHAPE` | Lewis summary with formal charges, every alternative structure, VSEPR shape, electron geometry, hybridization and polarity. Handles odd-electron species (NO, NO₂) and expanded octets |
 | `THERMO` | ΔH°, ΔS° and ΔG° of reaction from the course table of ΔH°f, ΔG°f and S° (365 entries), spontaneity, crossover temperature, ΔG at another T, K, heat for a given mass, standard formation reactions (elements as the course table lists them, e.g. C(s, graphite), S₈, P₄), Hess's law from step equations, q from a given ΔH and a mass (or the mass for a given q) |
-| `MEASURE` | Count sig figs, a sig-fig calculator for mixed `+ − × ÷ ( )` (rule applied at each step), scientific notation ↔ decimal, compound units (g/cm³ → kg/m³, km/h → m/s), dosage by body weight (mg/kg × lb → mg → mL), isotope average mass and two-isotope abundances |
 | `GASMIX` | Gas collected over water (P_gas = P_total − P_H₂O, then moles and mass), mole fractions and partial pressures from grams, moles or particle counts in a sketch, total pressure from partial pressures |
 | `HEAT` | q = mcΔT for any variable, heat transfer between two objects (hot metal into water: solves an initial temperature, the final temperature, a mass or a c; "water rose 3 °C" can be typed as `d3`), coffee-cup ΔH, phase change q = nΔH, the course specific-heat / phase table |
 
 ### Source layout
 
 The repo keeps readable modules (`ZZNUM`, `ZZELEM`, `ZZION`, `ZZEQN`,
-`ZZSTO`, `ZZGASL`, `ZZEMP`, `ZZQN`, `ZZCHEM`, `ZZRYD`, `ZZATOM`, `ZZBOND`,
-`ZZRXN`, `ZZTHERM` with its table in `ZZTDAT1`..`4`, `ZZHEAT`, `ZZMEAS`,
+`ZZSTO`, `ZZGASL`, `ZZEMP`, `ZZQN`, `ZZCHEM`, `ZZATOM`, `ZZBOND`,
+`ZZRXN`, `ZZTHERM` with its table in `ZZTDAT1`..`4`, `ZZHEAT`,
 `ZZNAME`, `ZZHESS`, `ZZUI`, `ZZMENU`). They run as-is on the desktop for
 the tests. The calculator gets the generated `calc/` copy described above.
 
@@ -152,7 +159,7 @@ These are named in TI's 8-character uppercase style rather than
 `chemistry_core.py` / `periodic_table.py` / `orbitals.py` /
 `rydberg.py`. TI program names have historically been capped at eight
 characters, and every working Evo program to hand follows that
-(`PERIODIC.py`, and your own `PTABLE`/`ORBITAL`/`RYDBERG`). I could not
+(`PERIODIC.py`, and your own `ORBITAL`). I could not
 find the Evo's naming rule stated anywhere in TI's published
 documentation, so this is the conservative choice, not a verified one.
 
@@ -162,23 +169,9 @@ program. Rename the file and that line together.
 
 ## Controls
 
-**PTABLE**
-
-    LEFT/RIGHT   previous / next atomic number
-    UP/DOWN      move up or down the column
-    ENTER        element detail
-    CLEAR        exit
-
-    In detail:   ENTER opens the orbital diagram for the outermost
-                 subshell, LEFT/RIGHT step between elements,
-                 CLEAR goes back.
-
 **ORBITAL** (in `extras/`) — pick "Type notation" and enter something like `2p4`, or
 "Build with arrows" to assemble the subshell without the keyboard.
 ENTER replays the animation, CLEAR returns to the menu.
-
-**RYDBERG** — arrow keys throughout. In a worked answer, ENTER shows
-the visible-spectrum bar and UP/DOWN scrolls back through the steps.
 
 **HYBRID** (in `extras/`) — the chart maps 2–6 total regions (sigma bonds plus lone
 pairs) to hybridization and electron-domain geometry. UP/DOWN highlights
@@ -288,7 +281,7 @@ Two things are deliberately defensive:
   mixing a shell prompt into a drawn screen is untested. `ORBITAL`
   offers typed entry because that is the natural way to enter `2p4`,
   but if the prompt is unavailable it falls through to the arrow
-  picker. `RYDBERG` never calls `input()` at all.
+  picker.
 
 The TI-84 Plus CE keypad map on education.ti.com does **not** apply to
 the Evo — it gives `enter` as 13 and `clear` as 9, against the Evo's

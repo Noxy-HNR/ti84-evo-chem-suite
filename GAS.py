@@ -8,7 +8,7 @@ Type ? for the unknown, q to return to the menu.
 
 from ZZNUM import fnum, g, exact
 from ZZELEM import molar_mass
-from ZZUI import out, lines, ask, ask_num, ask_qty, run
+from ZZUI import out, lines, ask, ask_num, ask_qty, ask_f, run
 from ZZGASL import (ideal_gas, gas_molar_mass, gas_density,
                    combined_gas, mb_speeds, mb_fraction, mb_ratio,
                    graham, rms_solve, P_UNITS, V_UNITS, T_UNITS, N_UNITS)
@@ -44,7 +44,7 @@ def do_ideal():
 
 
 def _mass_of_gas():
-    s = ask("M g/mol or formula? ")
+    s = ask_f("M g/mol or formula? ", "44.01 or co2")
     try:
         return float(s)
     except ValueError:
@@ -130,7 +130,7 @@ def do_rms():
     t = ask("v_rms (m/s)? ")
     v = None if t in ("x", "X", "?") else float(t)
     T = _val(_t("T (K or C)? ", True))
-    t = ask("M g/mol, formula or x? ")
+    t = ask_f("M g/mol, formula or x? ", "44.01 or co2")
     if t in ("x", "X", "?"):
         M = None
     else:

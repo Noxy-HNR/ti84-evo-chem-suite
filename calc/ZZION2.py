@@ -1,5 +1,5 @@
 def parse_ion(text):
- from ZZELE1 import split_charge
+ from ZZELE2 import split_charge
  from ZZION1 import _name_to_ion,_single_element,ion_lookup
  s=text.strip()
  if not s:
@@ -27,7 +27,7 @@ def parse_ion(text):
   return body,known[0]
  return body,sign
 def _top_units(s):
- from ZZELE1 import _read_int
+ from ZZELE2 import _read_int
  units=[]
  i=0
  while i<len(s):

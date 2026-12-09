@@ -1,7 +1,8 @@
 def parse_condensed(text):
  from ZZBON2 import _order_of
  from ZZBON3 import _match
- from ZZELE1 import _read_int,zof
+ from ZZELE1 import zof
+ from ZZELE2 import _read_int
  atoms=[]
  bonds=[]
  s=text.replace(" ","")

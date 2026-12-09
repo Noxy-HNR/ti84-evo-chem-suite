@@ -46,10 +46,10 @@ def do_density():
  d,st=gas_density(P,exact(M),T)
  lines(st)
 def _mass_of_gas():
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZNUM1 import g
- from ZZUI import ask,out
- s=ask("M g/mol or formula? ")
+ from ZZUI import ask_f,out
+ s=ask_f("M g/mol or formula? ","44.01 or co2")
  try:
   return float(s)
  except ValueError:
@@ -120,16 +120,16 @@ def do_graham():
  lines(st)
  out("Gas 1 is "+g(r,4)+"x as fast")
 def do_rms():
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZGAS2 import rms_solve
  from ZZNUM1 import g
- from ZZUI import ask,lines,out
+ from ZZUI import ask,ask_f,lines,out
  out("v_rms = sqrt(3RT/M)")
  out("x = unknown")
  t=ask("v_rms (m/s)? ")
  v=None if t in("x","X","?")else float(t)
  T=_val(_t("T (K or C)? ",True))
- t=ask("M g/mol, formula or x? ")
+ t=ask_f("M g/mol, formula or x? ","44.01 or co2")
  if t in("x","X","?"):
   M=None
  else:

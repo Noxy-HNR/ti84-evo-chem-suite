@@ -1,6 +1,6 @@
 STRONG_ACIDS=('HCl','HBr','HI','HNO3','HClO4','HClO3','H2SO4')
 def classify(text):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  from ZZEQN1 import parse_equation
  from ZZION3 import split_ionic
  from ZZRXN4 import state_of
@@ -51,5 +51,5 @@ def ions_of(formula):
   return None
  return sp
 def is_strong_acid(f):
- from ZZELE1 import strip_state
+ from ZZELE2 import strip_state
  return strip_state(f)[0]in STRONG_ACIDS

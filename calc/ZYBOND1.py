@@ -1,22 +1,22 @@
 def _bonds_for(f):
  from ZZBON1 import molecule_bonds,parse_bond_list
- from ZZUI import ask,out
+ from ZZUI import ask_f,out
  bl=molecule_bonds(f)
  if bl is not None:
   return bl
  out(f+" not in library.")
- out("Type bonds, e.g. C-H:3 C=O")
- return parse_bond_list(ask("Bonds? "))
+ out("Type bonds, e.g. c-h:3 c=o")
+ return parse_bond_list(ask_f("Bonds? "))
 def do_enthalpy():
  from ZZBON1 import bond_enthalpy,needed_bonds
  from ZZBON2 import bond_default
- from ZZELE2 import molar_mass
+ from ZZELE3 import molar_mass
  from ZZEQN3 import balanced
  from ZZNUM1 import Num,exact,fnum,g
  from ZZNUM2 import div,fdp,mul,parse_table,times
- from ZZUI import ask,ask_num,ask_yes,lines,out
+ from ZZUI import ask,ask_f,ask_num,ask_yes,lines,out
  out("Gas-phase equation:")
- eq=ask("Equation? ")
+ eq=ask_f("Equation? ","ch4+2o2 : co2+2h2o")
  lf,rf,coefs,steps=balanced(eq)
  lines(steps)
  nl=len(lf)
@@ -52,7 +52,7 @@ def do_enthalpy():
   per=times(dh,1.0/coefs[i])
   out(" "+f+": "+fdp(per.v,per.dp)+" kJ")
  if ask_yes("Heat for a mass?"):
-  f=ask("Which species? ")
+  f=ask_f("Which species? ")
   i=(lf+rf).index(f)
   m=ask_num("grams? ")
   mm,unused=molar_mass(f)
@@ -66,11 +66,11 @@ def do_enthalpy():
 def do_born():
  from ZZBON2 import born_haber_solve,born_haber_terms
  from ZZNUM2 import parse_table
- from ZZUI import ask,lines,out
+ from ZZUI import ask,ask_sym,lines,out
  out("Ionic solid MaXb.")
- metal=ask("Metal symbol? ")
+ metal=ask_sym("Metal symbol? ","na, then cl")
  mq=int(ask("Cation charge (1-3)? ")or "1")
- nonm=ask("Nonmetal symbol? ")
+ nonm=ask_sym("Nonmetal symbol? ")
  nq=int(ask("Anion charge (1-3)? ")or "1")
  diatomic=nonm in("F","Cl","Br","I","O","N","H")
  formula,a,b,terms=born_haber_terms(metal,mq,nonm,nq,diatomic)
@@ -90,16 +90,16 @@ def do_born():
  lines(st)
 def do_rank():
  from ZZBON3 import rank_bonds
- from ZZUI import ask,lines,out
- out("e.g. C#O C=O C-O")
- keys=ask("Bonds? ").replace(","," ").split()
+ from ZZUI import ask_f,lines,out
+ out("e.g. c#o c=o c-o")
+ keys=ask_f("Bonds? ").replace(","," ").split()
  rows,notes=rank_bonds(keys)
  lines(rows)
  lines(notes)
 def do_lookup():
  from ZZBON2 import bond_default,bond_key
- from ZZUI import ask,out
- k=bond_key(ask("Bond? "))
+ from ZZUI import ask_f,out
+ k=bond_key(ask_f("Bond? ","c=o, c-h, n#n"))
  d=bond_default(k)
  out(k+": "+(str(int(d))+" kJ/mol" if d else "not in table"))
  out("(course table; a question")

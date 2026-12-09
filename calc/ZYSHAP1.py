@@ -1,14 +1,14 @@
 def do_analyze():
  from ZZATO3 import analyze
- from ZZUI import ask,lines
- f=ask("Formula? ")
+ from ZZUI import ask_f,lines
+ f=ask_f("Formula? ","xef4, so4^2-, ch2o")
  res,v,rows=analyze(f)
  lines(rows)
 def do_forms():
  from ZZATO1 import form_text,lewis_options
  from ZZNUM2 import signed
- from ZZUI import ask,out
- f=ask("Formula? ")
+ from ZZUI import ask_f,out
+ f=ask_f("Formula? ","no3-, o3")
  res=lewis_options(f)
  out("Octet-first forms, best 1st:")
  out("FC order: center, then")
@@ -27,9 +27,8 @@ def do_forms():
    break
 def do_compare():
  from ZZATO3 import analyze
- from ZZUI import ask,out
- out("Species with spaces:")
- fs=ask("Formulas? ").replace(","," ").split()
+ from ZZUI import ask_f,out
+ fs=ask_f("Formulas? ","co2 h2o nh3").replace(","," ").split()
  best=None
  for f in fs:
   try:

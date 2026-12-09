@@ -42,7 +42,7 @@ def _lead_coef(sp):
  t=sp[:i].strip()
  return(int(t)if t else 1),sp[i:].strip()
 def parse_equation(text):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  s=text.strip()
  for arrow in("->","=",">",":"):
   if arrow in s:
@@ -64,7 +64,7 @@ def parse_equation(text):
   sides.append(items)
  return sides[0],sides[1]
 def _element_rows(species):
- from ZZELE2 import parse_formula
+ from ZZELE3 import parse_formula
  elements=[]
  comps=[]
  has_charge=False
