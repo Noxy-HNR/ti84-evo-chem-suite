@@ -11,12 +11,11 @@ from ZZNUM import (parse_num, parse_table, div, mul, exact, times, fdp,
                    fnum, fmt, g, Num)
 from ZZELEM import molar_mass, strip_state
 from ZZEQN import parse_equation, check_balance, balanced
-from ZZUI import out, lines, ask, ask_num, ask_yes, ask_qty, run
+from ZZUI import out, lines, ask, ask_num, ask_yes, ask_qty, run, KEEP
 from ZZTHERM import (find, reaction, gibbs_at, crossover, spontaneity,
                      k_from_dg, formation)
 from ZZHESS import solve as hess_solve
 
-LAST = {}
 
 
 def _pick(sp):
@@ -73,11 +72,11 @@ def do_reaction():
         lines(st)
         out(name + " = " + fdp(tot.v, tot.dp) + " " + unit)
         res[name] = tot
-    LAST.clear()
-    LAST.update(res)
-    LAST["lf"] = lf
-    LAST["rf"] = rf
-    LAST["coefs"] = coefs
+    KEEP.clear()
+    KEEP.update(res)
+    KEEP["lf"] = lf
+    KEEP["rf"] = rf
+    KEEP["coefs"] = coefs
     if "dH" in res and "dS" in res:
         out(spontaneity(res["dH"], res["dS"]))
         T, st = crossover(res["dH"], res["dS"])
@@ -108,9 +107,9 @@ def _heat(dh, lf, rf, coefs):
 
 
 def do_gibbs_t():
-    if "dH" in LAST and "dS" in LAST:
+    if "dH" in KEEP and "dS" in KEEP:
         out("Using last reaction:")
-        dh, ds = LAST["dH"], LAST["dS"]
+        dh, ds = KEEP["dH"], KEEP["dS"]
         out("dH " + fdp(dh.v, dh.dp) + " kJ, dS " + fdp(ds.v, ds.dp) + " J/K")
     else:
         dh = ask_num("dH (kJ)? ")

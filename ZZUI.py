@@ -16,6 +16,7 @@ PAGE = 9
 _count = [0]
 JUMP = [0]      # set by ASTART: open this menu item first
 ONCE = [False]  # set by ASTART: return after that one item
+KEEP = {}       # results a program keeps between menu items
 
 
 class Back(Exception):
@@ -169,6 +170,16 @@ def free_all():
     gc.collect()
 
 
+def _unload_since(before):
+    """Drop modules a menu item loaded, so the next item has the memory."""
+    import sys
+    import gc
+    for k in list(sys.modules.keys()):
+        if k not in before:
+            del sys.modules[k]
+    gc.collect()
+
+
 def run(title, options, handlers):
     """Menu loop. Each handler runs until done or the user types q."""
     while True:
@@ -184,6 +195,8 @@ def run(title, options, handlers):
         if c == 0:
             free_all()
             return
+        import sys
+        before = list(sys.modules.keys())
         try:
             handlers[c - 1]()
         except Back:
@@ -200,6 +213,7 @@ def run(title, options, handlers):
             pause()
         except Back:
             pass
+        _unload_since(before)
         if ONCE[0]:
             ONCE[0] = False
             free_all()

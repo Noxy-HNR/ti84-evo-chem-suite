@@ -25,7 +25,6 @@ TOPICS = (
             "MOLAR|6|Formula from ions|ionic charge two elements compound predict",
             "RXN|4|Ions a compound makes|polyatomic dissolve dissolution ions",
             "EMPIRIC|3|Molecular from empirical|molecular formula",
-            "PTABLE|0|Periodic table (picture)|element symbol name group",
         )),
     )),
     ("Electrons + bonding", (
@@ -36,7 +35,7 @@ TOPICS = (
             "QNUM|5|Config + box diagram|electron configuration orbital unpaired paramagnetic",
             "QNUM|4|Config -> which element|electron configuration",
             "QNUM|8|Wavelength, freq, energy|photon light frequency spectrum nm hz",
-            "RYDBERG|0|Hydrogen lines (Rydberg)|line spectrum hydrogen emission",
+            "QNUM|9|Hydrogen lines (Rydberg)|line spectrum hydrogen emission ni nf",
         )),
         ("Trends + polarity", (
             "QNUM|6|Order EN, size, or IE|electronegativity radius ionization trend periodic",
@@ -49,7 +48,6 @@ TOPICS = (
             "SHAPE|3|Which molecule is polar|polarity dipole",
             "SIGMAPI|1|Sigma/pi + C hybrid|organic condensed hybridization",
             "BONDS|3|Bond length / strength|order energy",
-            "LEWIS|0|Draw Lewis (picture)|structure",
         )),
     )),
     ("Reactions + stoich", (
