@@ -9,6 +9,12 @@ Answers the questions the desktop tests cannot:
 Uses only print() and input(). Nothing here is needed afterwards.
 """
 
+try:
+    import gc
+    gc.collect()
+    print("FREE AT START: " + str(gc.mem_free()))
+except Exception:
+    pass
 print("1234567890123456789012345678901234567890")
 print("^ last digit fully visible = width")
 for i in range(2, 14):
@@ -26,6 +32,8 @@ print("1/3 = " + repr(1.0 / 3.0))
 print("")
 print("== typing ==")
 want = "^#~%[]:=->()"
+print("Symbols missing on keys? Try")
+print("the  a A #  soft key menu.")
 got = input("Type ^#~%[]:=->() : ")
 print("you typed: " + got)
 for ch in want:

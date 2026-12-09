@@ -62,7 +62,7 @@ def _coef(sp):
 
 def parse_side_eq(text):
     """-> list of ((num, den), formula, state) with right side positive."""
-    for arrow in ("->", "=", ">"):
+    for arrow in ("->", "=", ">", ":"):   # ":" is easy to type on the Evo
         if arrow in text:
             left, right = text.split(arrow, 1)
             break

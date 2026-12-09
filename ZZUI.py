@@ -48,7 +48,8 @@ def ask(prompt):
     s = input(prompt).strip()
     if s in ("q", "Q"):
         raise Back()
-    return s
+    # the Evo's ^ key types **: read it as ^ (charges, x10^ powers)
+    return s.replace("**", "^")
 
 
 def pause():
@@ -157,6 +158,17 @@ def menu(title, options):
             return int(v)
 
 
+def free_all():
+    """Unload every ZZ support file and collect garbage, so the next
+    program starts with as much memory as possible."""
+    import sys
+    import gc
+    for k in list(sys.modules.keys()):
+        if k[:2] == "ZZ":
+            del sys.modules[k]
+    gc.collect()
+
+
 def run(title, options, handlers):
     """Menu loop. Each handler runs until done or the user types q."""
     while True:
@@ -170,6 +182,7 @@ def run(title, options, handlers):
             JUMP[0] = 0
             c = menu(title, options)
         if c == 0:
+            free_all()
             return
         try:
             handlers[c - 1]()
@@ -189,4 +202,5 @@ def run(title, options, handlers):
             pass
         if ONCE[0]:
             ONCE[0] = False
+            free_all()
             return

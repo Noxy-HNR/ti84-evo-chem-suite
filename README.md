@@ -103,6 +103,7 @@ The `tests/` and `extras/` folders stay on the computer.
 ### Typing on the calculator
 
 - **Element symbols are case-sensitive**: `Co` is cobalt, `CO` is carbon monoxide.
+- **On the Evo keypad** the `^` key types `**`; the tools read `**` as `^`, so `SO4**2-` works. For the reaction arrow you can type `:` instead of `->` (`CH4 + O2 : CO2 + H2O`). Other symbols (`#`, `=`, `>`) are in the `a A #` soft-key menu.
 - **Charges** use `^`: `SO4^2-`, `Co^2+`. Short forms like `NH4+`, `Fe3+` and `SO42-` also work for a single ion. Inside an equation, always use `^`.
 - **Equations** use `->` or `=` between the two sides: `H2SO4 + NaOH -> Na2SO4 + H2O`.
 - **Units** follow the number: `760. mmHg`, `145 mL`, `50.0 C`, `5.24 mg`, `275 mL 0.725 M`.
@@ -154,7 +155,11 @@ answers what the desktop cannot:
 3. **Typing.** `input()` itself, lowercase letters, and the symbols
    `^ # ~ % [ ] : = - > ( )`. `x` works wherever `?` is asked for, and
    `~` or `%` work wherever `#` is.
-4. **Memory.** SHELLCHK loads each support file on its own and prints
+4. **Memory.** The Evo's Python memory is about 190 KB when the app is
+   freshly opened. Programs run earlier in the same session can keep
+   memory in use, so if tools report out of memory, quit the Python app
+   (2nd QUIT), reopen it and try again. Each tool now unloads its support
+   files when you exit it. SHELLCHK loads each support file on its own and prints
    how much memory it used, then the largest load and the free memory
    at the start. Send those numbers back if any tool still reports
    out of memory. If one does, run that tool straight from the file
